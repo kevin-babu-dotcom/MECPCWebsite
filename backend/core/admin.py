@@ -112,7 +112,19 @@ class SnapshotAdmin(admin.ModelAdmin):
     list_display = (
         "title",
         "snapshot_type",
+        "date",
+        "is_featured",
+        "linkedin_url",
         "image_preview",
+    )
+
+    list_editable = (
+        "is_featured",
+    )
+
+    list_filter = (
+        "snapshot_type",
+        "is_featured",
     )
 
     def image_preview(self, obj):

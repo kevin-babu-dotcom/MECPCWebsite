@@ -124,11 +124,13 @@ class SnapshotSerializer(serializers.ModelSerializer):
 
     id = serializers.CharField(read_only=True)
     imageUrl = serializers.SerializerMethodField()
+    isFeatured = serializers.BooleanField(source="is_featured")
+    linkedinUrl = serializers.URLField(source="linkedin_url", allow_null=True, required=False)
     createdAt = serializers.DateTimeField(source="created_at", read_only=True)
 
     class Meta:
         model = Snapshot
-        fields = ["id", "title", "imageUrl", "date", "createdAt"]
+        fields = ["id", "title", "imageUrl", "date", "isFeatured", "linkedinUrl", "createdAt"]
 
     def get_imageUrl(self, obj):
         request = self.context.get("request")

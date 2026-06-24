@@ -304,6 +304,16 @@ class Snapshot(models.Model):
         upload_to="snapshots/"
     )
 
+    is_featured = models.BooleanField(
+        default=False
+    )
+
+    linkedin_url = models.URLField(
+        blank=True,
+        null=True,
+        help_text="Optional LinkedIn post URL for this snapshot"
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True
     )

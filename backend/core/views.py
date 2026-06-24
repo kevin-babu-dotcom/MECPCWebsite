@@ -120,9 +120,15 @@ class MECianListView(generics.ListAPIView):
 
 
 class SnapshotListView(generics.ListAPIView):
-    queryset = Snapshot.objects.all()
     serializer_class = SnapshotSerializer
     search_fields = ["title"]
+
+    def get_queryset(self):
+        queryset = Snapshot.objects.all()
+        is_featured = self.request.query_params.get("isFeatured")
+        if is_featured is not None:
+            queryset = queryset.filter(is_featured=is_featured.lower() == "true")
+        return queryset
 
     def get_serializer_context(self):
         return {"request": self.request}
