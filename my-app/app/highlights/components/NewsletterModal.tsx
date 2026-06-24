@@ -31,7 +31,7 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
                 className="object-contain"
                 sizes="600px"
                 priority
-                unoptimized={issue.thumbnailUrl.startsWith('data:')}
+                unoptimized={true}
               />
             </div>
           ) : (

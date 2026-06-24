@@ -40,8 +40,8 @@ function geBgImage(variant: BGVariantType, fill: string, size: number) {
 		case 'dots':
 			return `radial-gradient(${fill} 1px, transparent 1px)`;
 		case 'grid':
-			return `linear-gradient(to right, ${fill} 1px, transparent 1px), linear-gradient(to bottom, ${fill} 1px, transparent 1px)`;
-		case 'diagonal-stripes':
+			return `linear-gradient(to right, ${fill} 2px, transparent 2px), linear-gradient(to bottom, ${fill} 2px, transparent 2px)`;
+		case 'diagonal-stripes': 
 			return `repeating-linear-gradient(45deg, ${fill}, ${fill} 1px, transparent 1px, transparent ${size}px)`;
 		case 'horizontal-lines':
 			return `linear-gradient(to bottom, ${fill} 1px, transparent 1px)`;
@@ -95,7 +95,7 @@ const BGPattern = ({
 				<div
 					className="pointer-events-none fixed inset-0 z-0 size-full"
 					style={{
-						background: `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(25, 95, 255, 0.45) 0%, rgba(25, 95, 255, 0.08) 16%, transparent 70%)`,
+						background: `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(25, 95, 255, 0.25) 0%, rgba(25, 95, 255, 0.05) 16%, transparent 70%)`,
 					}}
 				/>
 			)}

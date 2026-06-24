@@ -1,16 +1,97 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { placementStats, type PlacementStatsData } from './placementData';
+import { Loader2 } from 'lucide-react';
+import { fetchPlacementSummary, fetchInternshipSummary, type YearlyBranchSummary } from './statisticsService';
+
+type TrendTab = 'placements' | 'internships';
 
 export default function PlacementTrends() {
-  const [activeTab, setActiveTab] = useState<keyof PlacementStatsData>('averagePackage');
+  const [activeTab, setActiveTab] = useState<TrendTab>('placements');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const activeConfig = placementStats[activeTab];
-  const data = activeConfig.data;
-  const unit = activeConfig.unit;
+  const [placementSummary, setPlacementSummary] = useState<YearlyBranchSummary[]>([]);
+  const [internshipSummary, setInternshipSummary] = useState<YearlyBranchSummary[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadSummaries() {
+      try {
+        const [placements, internships] = await Promise.all([
+          fetchPlacementSummary(),
+          fetchInternshipSummary(),
+        ]);
+        if (isMounted) {
+          setPlacementSummary(placements);
+          setInternshipSummary(internships);
+        }
+      } catch (err) {
+        if (isMounted) setError('Failed to load placement statistics.');
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+    loadSummaries();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const unit = 'students';
+  const data = (activeTab === 'placements' ? placementSummary : internshipSummary).map((row) => ({
+    year: String(row.year),
+    value: row.total,
+  }));
+
+  if (loading) {
+    return (
+      <div className="w-full flex flex-col items-center justify-center gap-3 py-24">
+        <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
+        <span className="text-sm font-semibold text-gray-500">Loading placement trends...</span>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="w-full text-center py-24 text-sm text-red-600 font-semibold">{error}</div>
+    );
+  }
+
+  if (data.length < 2) {
+    return (
+      <div className="w-full flex flex-col items-center gap-10">
+        <div className="w-full max-w-4xl bg-white rounded-3xl border border-gray-100 p-12 shadow-[0_20px_50px_rgba(59,130,246,0.08)] text-center text-gray-500 text-sm font-semibold">
+          Not enough yearly data yet to plot a trend. Add records via Django Admin.
+        </div>
+        <div className="flex gap-4">
+          <button
+            onClick={() => setActiveTab('placements')}
+            className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
+              activeTab === 'placements'
+                ? 'bg-[#2563eb] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)]'
+                : 'bg-white text-gray-900 border border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+            }`}
+          >
+            Total Placements
+          </button>
+          <button
+            onClick={() => setActiveTab('internships')}
+            className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
+              activeTab === 'internships'
+                ? 'bg-[#2563eb] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)]'
+                : 'bg-white text-gray-900 border border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+            }`}
+          >
+            Total Internships
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // Calculate dynamic boundaries
   const values = data.map((d) => d.value);
@@ -238,24 +319,24 @@ export default function PlacementTrends() {
       {/* Selector Pills */}
       <div className="flex gap-4">
         <button
-          onClick={() => setActiveTab('averagePackage')}
+          onClick={() => setActiveTab('placements')}
           className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
-            activeTab === 'averagePackage'
+            activeTab === 'placements'
               ? 'bg-[#2563eb] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)]'
               : 'bg-white text-gray-900 border border-gray-200 hover:border-gray-300 hover:bg-gray-50'
           }`}
         >
-          Average Pay Package
+          Total Placements
         </button>
         <button
-          onClick={() => setActiveTab('highestStipend')}
+          onClick={() => setActiveTab('internships')}
           className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
-            activeTab === 'highestStipend'
+            activeTab === 'internships'
               ? 'bg-[#2563eb] text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)]'
               : 'bg-white text-gray-900 border border-gray-200 hover:border-gray-300 hover:bg-gray-50'
           }`}
         >
-          Highest Stipend
+          Total Internships
         </button>
       </div>
     </div>

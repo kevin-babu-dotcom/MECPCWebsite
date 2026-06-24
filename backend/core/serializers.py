@@ -8,6 +8,7 @@ from .models import (
     MECian,
     Snapshot,
     Testimonial,
+    ContactMessage,
 )
 
 
@@ -51,14 +52,21 @@ class InternshipStatisticsSerializer(serializers.ModelSerializer):
 
 class PlacementBrochureSerializer(serializers.ModelSerializer):
 
-    pdf_url = serializers.SerializerMethodField()
-    thumbnail_url = serializers.SerializerMethodField()
+    id = serializers.CharField(read_only=True)
+    title = serializers.SerializerMethodField()
+    pdfUrl = serializers.SerializerMethodField()
+    thumbnailUrl = serializers.SerializerMethodField()
+    isFeatured = serializers.BooleanField(source="is_featured")
+    createdAt = serializers.DateTimeField(source="created_at", read_only=True)
 
     class Meta:
         model = PlacementBrochure
-        fields = "__all__"
+        fields = ["id", "title", "year", "pdfUrl", "thumbnailUrl", "isFeatured", "createdAt"]
 
-    def get_pdf_url(self, obj):
+    def get_title(self, obj):
+        return str(obj)
+
+    def get_pdfUrl(self, obj):
         request = self.context.get("request")
 
         if obj.pdf:
@@ -66,7 +74,7 @@ class PlacementBrochureSerializer(serializers.ModelSerializer):
 
         return None
 
-    def get_thumbnail_url(self, obj):
+    def get_thumbnailUrl(self, obj):
         request = self.context.get("request")
 
         if obj.thumbnail:
@@ -77,14 +85,25 @@ class PlacementBrochureSerializer(serializers.ModelSerializer):
 
 class MECianSerializer(serializers.ModelSerializer):
 
-    pdf_url = serializers.SerializerMethodField()
-    thumbnail_url = serializers.SerializerMethodField()
+    id = serializers.CharField(read_only=True)
+    title = serializers.SerializerMethodField()
+    date = serializers.SerializerMethodField()
+    pdfUrl = serializers.SerializerMethodField()
+    thumbnailUrl = serializers.SerializerMethodField()
+    isFeatured = serializers.BooleanField(source="is_featured")
+    createdAt = serializers.DateTimeField(source="created_at", read_only=True)
 
     class Meta:
         model = MECian
-        fields = "__all__"
+        fields = ["id", "title", "date", "pdfUrl", "thumbnailUrl", "isFeatured", "createdAt"]
 
-    def get_pdf_url(self, obj):
+    def get_title(self, obj):
+        return f"The MECian - {obj.month}, {obj.year}"
+
+    def get_date(self, obj):
+        return f"{obj.month} {obj.year}"
+
+    def get_pdfUrl(self, obj):
         request = self.context.get("request")
 
         if obj.pdf:
@@ -92,7 +111,7 @@ class MECianSerializer(serializers.ModelSerializer):
 
         return None
 
-    def get_thumbnail_url(self, obj):
+    def get_thumbnailUrl(self, obj):
         request = self.context.get("request")
 
         if obj.thumbnail:
@@ -103,13 +122,15 @@ class MECianSerializer(serializers.ModelSerializer):
 
 class SnapshotSerializer(serializers.ModelSerializer):
 
-    image_url = serializers.SerializerMethodField()
+    id = serializers.CharField(read_only=True)
+    imageUrl = serializers.SerializerMethodField()
+    createdAt = serializers.DateTimeField(source="created_at", read_only=True)
 
     class Meta:
         model = Snapshot
-        fields = "__all__"
+        fields = ["id", "title", "imageUrl", "date", "createdAt"]
 
-    def get_image_url(self, obj):
+    def get_imageUrl(self, obj):
         request = self.context.get("request")
 
         if obj.image:
@@ -125,3 +146,10 @@ class TestimonialSerializer(serializers.ModelSerializer):
     class Meta:
         model = Testimonial
         fields = "__all__"
+
+
+class ContactMessageSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = ContactMessage
+        fields = ["name", "email", "phone", "subject", "message"]

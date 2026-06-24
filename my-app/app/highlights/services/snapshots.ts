@@ -1,7 +1,6 @@
 import { Snapshot, PaginatedResponse } from '../types';
 
-// Snapshots empty by default (as per requirements)
-const mockSnapshots: Snapshot[] = [];
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api';
 
 interface FetchParams {
   page?: number;
@@ -14,26 +13,12 @@ export async function fetchSnapshots({
   pageSize = 12,
   search = '',
 }: FetchParams = {}): Promise<PaginatedResponse<Snapshot>> {
-  // Simulate quick API network response
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+  if (search.trim() !== '') params.set('search', search);
 
-  let filtered = [...mockSnapshots];
-
-  if (search.trim() !== '') {
-    const query = search.toLowerCase();
-    filtered = filtered.filter((s) => s.title.toLowerCase().includes(query));
+  const res = await fetch(`${API_URL}/snapshots/?${params.toString()}`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch snapshots: ${res.status}`);
   }
-
-  const total = filtered.length;
-  const startIndex = (page - 1) * pageSize;
-  const items = filtered.slice(startIndex, startIndex + pageSize);
-  const totalPages = Math.ceil(total / pageSize);
-
-  return {
-    items,
-    total,
-    page,
-    pageSize,
-    totalPages,
-  };
+  return res.json();
 }

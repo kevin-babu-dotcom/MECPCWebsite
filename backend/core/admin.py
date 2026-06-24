@@ -7,7 +7,8 @@ from .models import (
     PlacementBrochure,
     MECian,
     Snapshot,
-    Testimonial
+    Testimonial,
+    ContactMessage
 )
 
 @admin.register(Company)
@@ -63,7 +64,12 @@ class PlacementBrochureAdmin(admin.ModelAdmin):
 
     list_display = (
         "year",
+        "is_featured",
         "thumbnail_preview",
+    )
+
+    list_editable = (
+        "is_featured",
     )
 
     def thumbnail_preview(self, obj):
@@ -82,7 +88,12 @@ class MECianAdmin(admin.ModelAdmin):
     list_display = (
         "volume",
         "issue",
+        "is_featured",
         "thumbnail_preview",
+    )
+
+    list_editable = (
+        "is_featured",
     )
 
     def thumbnail_preview(self, obj):
@@ -118,3 +129,10 @@ class SnapshotAdmin(admin.ModelAdmin):
 class TestimonialAdmin(admin.ModelAdmin):
     list_display = ("company", "designation")
     search_fields = ("company__name",)
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "subject", "created_at")
+    list_filter = ("subject", "created_at")
+    search_fields = ("name", "email", "message")
+    readonly_fields = ("name", "email", "phone", "subject", "message", "created_at")

@@ -91,7 +91,7 @@ export default function Highlights() {
   const tabs = [
     { id: 'brochures', label: 'Placement Brochures', icon: FileText },
     { id: 'newsletters', label: 'The MECians', icon: BookOpen },
-    { id: 'snapshots', label: "MECian's Snapshots", icon: ImageIcon },
+    { id: 'snapshots', label: "Snapshots", icon: ImageIcon },
   ];
 
   // Fetch active tab content on tab change, search, or pagination
@@ -146,7 +146,7 @@ export default function Highlights() {
 
   // Reset pagination on tab change or search query change
   const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId as any);
+    setActiveTab(tabId as 'brochures' | 'newsletters' | 'snapshots');
     setCurrentPage(1);
     setSearchQuery('');
   };
@@ -167,7 +167,7 @@ export default function Highlights() {
     <>
       <Header />
       <main className="relative flex-1 bg-white overflow-hidden pb-24">
-        {/* Background Grid Pattern */}
+        {/* Hero Section */}
         <BGPattern
           variant="grid"
           mask="none"
@@ -176,22 +176,23 @@ export default function Highlights() {
           showGlow={true}
           className="opacity-10"
         />
-
-        {/* Hero Section */}
-        <section className="relative pt-16 pb-8 text-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span className="text-blue-600 uppercase tracking-[0.25em] text-xs font-bold mb-3 block">
+        <section className="relative pt-20 pb-16 text-center bg-[#0e1d3c] text-white overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <span className="text-blue-400 uppercase tracking-[0.25em] text-xs font-bold mb-3 block">
               Placement Cell Archive
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-              Highlights & Publications
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-white [text-shadow:0_2px_4px_rgba(14,29,60,0.04),0_12px_24px_rgba(14,29,60,0.06)]">
+              Highlights &amp; Publications
             </h1>
-            <p className="text-gray-600 text-sm md:text-base max-w-2xl mx-auto">
+            <p className="text-blue-100 text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-90">
               Access official college placement brochures, monthly issues of The MECian newsletter, and visual snapshots of recruiter engagements.
             </p>
           </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-gray-950/20 to-transparent pointer-events-none" />
         </section>
 
+        {/* Background Grid Pattern */}
+        
         {/* Tab Navigation */}
         <TabNavigation
           options={tabs}

@@ -31,28 +31,23 @@ export default function Home() {
           <section className="min-h-screen flex items-center justify-center overflow-hidden py-16">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               {/* Badge */}
-              <div className="inline-block mb-8">
-                <div className="px-4 py-2 border-2 border-blue-600 rounded-full text-blue-600 font-semibold text-sm flex items-center gap-2">
-                  <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
-                  PLACEMENTS 2026-27 OPEN
-                </div>
-              </div>
+             
 
               {/* Main Heading */}
               <div className='flex justify-center items-center mb-6'>
                 
               <h1 className="text-5xl md:text-6xl justify-center lg:text-7xl font-bold text-gray-900 mb-6 leading-tight tracking-tight">
-  <span className="text-blue-600 block mb-2 md:mb-4">Placement Cell</span>
+  <span className="text-blue-900 block mb-2 md:mb-4 font-google-sans">Placement Cell</span>
   
-  <span className="block leading-tight">
+  <span className="block leading-tight font-google-sans">
     <Image
       src="/logos/Asset_1.png"
       alt="Govt. Model Engineering College"
-      width={80}
-      height={80}
+      width={200}
+      height={200}
       // inline-block makes the image behave like a word in the sentence
       // align-[-0.15em] nudges it down just slightly so it perfectly matches the text baseline
-      className="inline-block h-[1.15em] w-auto mr-3 md:mr-4 align-[-0.15em]"
+      className="inline-block h-[1.95em] w-auto mr-3 md:mr-4 align-[-0.15em]"
       priority
       unoptimized
     />
@@ -63,20 +58,20 @@ export default function Home() {
              
 
               {/* Subheading */}
-              <p className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto mb-16 leading-relaxed">
+              <p className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto mb-16 leading-relaxed font-google-sans">
                 Guided by the institution's vision of academic excellence and its commitment to innovation, the Placement Cell facilitates meaningful industry engagement and career opportunities.
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center font-google-sans">
                 <Link
                   href="/statistics"
-                  className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition inline-block"
+                  className="bg-blue-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition inline-block"
                 >
                   Explore Statistics
                 </Link>
                 <Link
-                  href="/recruiters"
+                  href="/contact"
                   className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg font-semibold hover:border-gray-400 transition inline-block bg-white"
                 >
                   Recruit from MEC
@@ -147,23 +142,26 @@ export default function Home() {
 
         <section className="py-10 overflow-hidden">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">Our Impact</h2>
+              <div className="text-center mb-12">
+                <span className="text-blue-600 uppercase tracking-[0.25em] text-xs font-bold mb-3 block">By The Numbers</span>
+                <h2 className="text-4xl font-bold text-gray-900">Our Impact</h2>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
                 <div className="text-center">
-                  <div className="text-5xl font-bold text-blue-600 mb-4">5000+</div>
-                  <p className="text-gray-700 text-lg">Students Placed</p>
+                  <div className="text-5xl font-bold text-blue-900 mb-4">5000+</div>
+                  <p className="text-gray-600 text-lg">Students Placed</p>
                 </div>
                 <div className="text-center">
-                  <div className="text-5xl font-bold text-blue-600 mb-4">200+</div>
-                  <p className="text-gray-700 text-lg">Recruiting Companies</p>
+                  <div className="text-5xl font-bold text-blue-900 mb-4">200+</div>
+                  <p className="text-gray-600 text-lg">Recruiting Companies</p>
                 </div>
                 <div className="text-center">
-                  <div className="text-5xl font-bold text-blue-600 mb-4">54 LPA</div>
-                  <p className="text-gray-700 text-lg">Highest Package</p>
+                  <div className="text-5xl font-bold text-blue-900 mb-4">54 LPA</div>
+                  <p className="text-gray-600 text-lg">Highest Package</p>
                 </div>
                 <div className="text-center">
-                  <div className="text-5xl font-bold text-blue-600 mb-4">8 LPA</div>
-                  <p className="text-gray-700 text-lg">Average Package</p>
+                  <div className="text-5xl font-bold text-blue-900 mb-4">8 LPA</div>
+                  <p className="text-gray-600 text-lg">Average Package</p>
                 </div>
               </div>
             </div>

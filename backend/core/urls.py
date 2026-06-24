@@ -4,10 +4,13 @@ from .views import (
     CompanyListView,
     PlacementStatisticsListView,
     InternshipStatisticsListView,
+    PlacementStatisticsSummaryView,
+    InternshipStatisticsSummaryView,
     PlacementBrochureListView,
     MECianListView,
     SnapshotListView,
     TestimonialListView,
+    ContactMessageCreateView,
 )
 
 urlpatterns = [
@@ -19,8 +22,18 @@ urlpatterns = [
     ),
 
     path(
+        "placement-statistics/summary/",
+        PlacementStatisticsSummaryView.as_view()
+    ),
+
+    path(
         "internship-statistics/",
         InternshipStatisticsListView.as_view()
+    ),
+
+    path(
+        "internship-statistics/summary/",
+        InternshipStatisticsSummaryView.as_view()
     ),
 
     path(
@@ -41,5 +54,10 @@ urlpatterns = [
     path(
         "testimonials/",
         TestimonialListView.as_view()
+    ),
+
+    path(
+        "contact/",
+        ContactMessageCreateView.as_view()
     ),
 ]

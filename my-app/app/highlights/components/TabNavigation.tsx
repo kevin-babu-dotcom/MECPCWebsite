@@ -19,7 +19,7 @@ export const TabNavigation: React.FC<TabNavigationProps> = ({
   onChange,
 }) => {
   return (
-    <div className="flex justify-center mb-10 relative z-10">
+    <div className="flex justify-center py-10 mb-10 relative z-10">
       <div className="bg-gray-100 p-1.5 rounded-2xl flex border border-gray-200 overflow-x-auto max-w-full shadow-inner">
         {options.map((tab) => {
           const Icon = tab.icon;
@@ -30,7 +30,7 @@ export const TabNavigation: React.FC<TabNavigationProps> = ({
               onClick={() => onChange(tab.id)}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-white text-blue-600 shadow-sm'
+                  ? 'bg-[#0e1d3c] text-white shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >

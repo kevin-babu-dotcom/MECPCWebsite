@@ -2,25 +2,49 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // 1. Add state to hold the fetched URL
+const [brochureUrl, setBrochureUrl] = useState('/brochure.pdf'); // fallback
+
+// 2. Fetch on mount
+useEffect(() => {
+  fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api'}/placement-brochures/?isFeatured=true&page=1&pageSize=1`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.items?.[0]?.pdfUrl) {
+        setBrochureUrl(data.items[0].pdfUrl);
+      }
+    })
+    .catch(() => {}); // silently keep the static fallback
+}, []);
+
+// 3. Use it on the button
+
 
   return (
-    <header className="bg-white sticky top-0 z-50 shadow-lg" style={{ boxShadow: '0 8px 32px rgba(59, 130, 246, 0.4)' }}>
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="bg-white sticky top-0 z-50 border-b border-gray-150 shadow-[0_4px_20px_rgba(0,0,130,0.33)]">
+      <nav className="max-w-7xl mx-auto ">
         <div className="flex justify-between items-center h-16">
           {/* Logo and Brand */}
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg text-gray-900">
+          <Link href="/" className="flex items-center gap-1 shrink-0">
             <Image
-              src="/logos/Asset_2.png"
+              src="/logos/Asset_2.svg"
               alt="Placement Cell Logo"
-              width={40}
-              height={40}
-              style={{ width: 'auto', height: 'auto' }}
+              width={50}
+              height={50}
+              className="w-auto h-14 md:h-14"
+              priority
             />
-            <span>PLACEMENT CELL</span>
+            <div className="flex flex-col select-none leading-tight">
+              <span className="font-extrabold text-sm md:text-base tracking-wider text-[#0e1d3c] uppercase font-gilroy">
+                Placement Cell
+              </span>
+              
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -35,7 +59,7 @@ export default function Header() {
               About Us
             </Link>
             <Link href="/recruiters" className="hover:text-blue-600 transition font-medium">
-              Process
+              Recruiters
             </Link>
             <Link href="/contact" className="hover:text-blue-600 transition font-medium">
               Contact
@@ -43,16 +67,13 @@ export default function Header() {
           </div>
 
           {/* Desktop CTA Buttons */}
-          <div className="hidden md:flex gap-3 items-center">
-            <Link
-              href="/recruiters"
-              className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition"
-            >
-              Recruit from MEC
-            </Link>
+          <div className="hidden md:flex items-center">
             <a
-              href="/brochure.pdf"
-              className="border-2 border-gray-900 text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-gray-50 transition"
+              href={brochureUrl}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-blue-900 hover:text-blue-500 text-white px-5 py-2 rounded-xl font-semibold transition duration-200 shadow-sm shadow-blue-500/10 cursor-pointer text-sm"
             >
               Download Brochure
             </a>
@@ -87,15 +108,9 @@ export default function Header() {
               Contact
             </Link>
             <div className="flex flex-col gap-2 pt-4 border-t">
-              <Link
-                href="/recruiters"
-                className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition text-center"
-              >
-                Recruit from MEC
-              </Link>
               <a
                 href="/brochure.pdf"
-                className="border-2 border-gray-900 text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-gray-50 transition text-center"
+                className="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-xl font-semibold transition duration-200 text-center cursor-pointer text-sm"
               >
                 Download Brochure
               </a>

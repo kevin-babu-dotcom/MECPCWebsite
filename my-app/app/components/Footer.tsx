@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 z-100 text-white shadow-lg" style={{ boxShadow: '0 -8px 32px rgba(59, 130, 246, 0.2)' }}>
       {/* Placement Cell Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-gray-800 ">
+      <div className="max-w-md mx-auto rounded-lg bg-white my-5 px-4 sm:px-6 lg:px-8 py-5 border-b border-gray-800 ">
         <div className="flex flex-col md:flex-row items-center gap-6">
           {/* Both Logos on Left */}
           <div className="flex items-center gap-4">
@@ -20,7 +20,7 @@ export default function Footer() {
               unoptimized
             />
             <Image
-              src="/logos/Asset_2.png"
+              src="/logos/Asset_2.svg"
               alt="Placement Cell"
               width={45}
               height={45}
@@ -30,15 +30,15 @@ export default function Footer() {
           </div>
 
           {/* Branding Text */}
-          <div className="flex flex-col">
+          <div className="flex text-black flex-col">
             <h3 className="text-base font-bold">PLACEMENT CELL</h3>
-            <p className="text-xs text-gray-400">Govt. Model Engineering College</p>
+            <p className="text-xs">Govt. Model Engineering College</p>
           </div>
         </div>
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mb-6">
           {/* For Students */}
           <div>
@@ -128,7 +128,7 @@ export default function Footer() {
 
           {/* Let's Connect */}
           <div>
-            <h4 className="text-sm font-bold mb-3 text-blue-400 uppercase">Let's Connect</h4>
+            <h4 className="text-sm font-bold mb-3 text-blue-400 uppercase">Let&apos;s Connect</h4>
             <div className="flex gap-4">
               <a href="#" className="text-gray-300 hover:text-blue-400 transition text-lg">
                 f

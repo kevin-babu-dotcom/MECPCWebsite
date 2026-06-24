@@ -1,272 +1,152 @@
+'use client';
+
+import React from 'react';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
-import Link from 'next/link';
-
-export const metadata = {
-  title: 'Contact Us - Career Guidance & Placement Unit',
-  description: 'Get in touch with our placement cell',
-};
+import { BGPattern } from '@/app/components/BGPattern';
+import { MapPin, User } from 'lucide-react';
+import ContactForm from './ContactForm';
 
 export default function Contact() {
+
   return (
     <>
       <Header />
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-blue-600 text-white py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl font-bold">Contact Us</h1>
-            <p className="text-blue-100 mt-2">Get in touch with our placement cell</p>
-          </div>
-        </section>
+      <main className="relative flex-1 bg-white overflow-hidden flex flex-col min-h-screen">
+        {/* Background Pattern */}
+        <BGPattern
+          variant="grid"
+          mask="none"
+          size={48}
+          fill="#b3b8c2"
+          showGlow={true}
+          className="absolute inset-0 z-0 opacity-10 pointer-events-none"
+        />
 
-        {/* Contact Section */}
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {/* Contact Form */}
-              <div>
-                <h2 className="text-3xl font-bold text-gray-800 mb-8">Send us a Message</h2>
-                <form className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-                      placeholder="Your Name"
-                      required
-                    />
-                  </div>
+        {/* Content Container Stack */}
+        <div className="relative z-10 flex-1">
+          {/* Hero Section */}
+          <section className="relative pt-20 pb-16 text-center bg-[#0e1d3c] text-white overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <span className="text-blue-400 uppercase tracking-[0.25em] text-xs font-bold mb-3 block">
+                Placement Cell Partnerships
+              </span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-white [text-shadow:0_2px_4px_rgba(14,29,60,0.04),0_12px_24px_rgba(14,29,60,0.06)]">
+                Get in Touch
+              </h1>
+              <p className="text-blue-100 text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-90">
+                Connect with the Placement Cell of Govt.Model Engineering College for recruitment drives, hackathons, and long-term industry collaborations.
+              </p>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/20 to-transparent pointer-events-none" />
+          </section>
 
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-                      placeholder="your.email@example.com"
-                      required
-                    />
-                  </div>
+          {/* Core Interactive Messaging Layout Container */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-15 mb-16 relative z-20">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+              
+              {/* Left & Center Grid blocks: Interactive Partnership Inquiry Form */}
+              <div className="lg:col-span-2 bg-white rounded-3xl border border-gray-150 p-6 md:p-10 shadow-xs flex flex-col">
+                <div className="mb-6">
+                  <h2 className="text-2xl font-black text-slate-900 tracking-tight">Send a Message</h2>
+                  <p className="text-sm text-gray-500 mt-1">Are you an industry partner looking to recruit? Drop us an official inquiry.</p>
+                </div>
 
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-                      placeholder="+91 99999 99999"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Subject
-                    </label>
-                    <select
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-                      required
-                    >
-                      <option value="">Select a subject</option>
-                      <option value="placement">Placement Inquiry</option>
-                      <option value="recruitment">Recruitment Partnership</option>
-                      <option value="event">Event Request</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      rows={5}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-                      placeholder="Your message here..."
-                      required
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition"
-                  >
-                    Send Message
-                  </button>
-                </form>
+                <ContactForm />
               </div>
 
-              {/* Contact Information */}
-              <div>
-                <h2 className="text-3xl font-bold text-gray-800 mb-8">Contact Information</h2>
-
-                {/* Main Office */}
-                <div className="bg-white p-8 rounded-lg shadow-md mb-6">
-                  <h3 className="text-xl font-bold text-blue-600 mb-4">Career Guidance & Placement Unit</h3>
-                  <div className="space-y-4">
-                    <div className="flex gap-4">
-                      <div className="text-2xl">📍</div>
-                      <div>
-                        <p className="font-semibold text-gray-800">Address</p>
-                        <p className="text-gray-700">
-                          College Name<br />
-                          City, State<br />
-                          PIN Code
-                        </p>
+              {/* Right Grid Block: Contact Deck with image_dc7918.png Information */}
+              <div className="bg-[#0e1d3c] rounded-3xl p-6 md:p-8 shadow-xl text-white flex flex-col justify-between">
+                <div>
+                  <h3 className="text-xl font-bold mb-6 text-white tracking-tight">Contact Matrix</h3>
+                  
+                  <div className="space-y-6">
+                    {/* TPO Contact Block */}
+                    <div className="flex gap-4 items-start">
+                      <div className="p-2.5 bg-blue-900/40 border border-blue-800/40 rounded-xl text-blue-400 shrink-0 mt-0.5">
+                        <User className="w-5 h-5" />
                       </div>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <div className="text-2xl">📞</div>
                       <div>
-                        <p className="font-semibold text-gray-800">Phone</p>
-                        <p className="text-gray-700">
-                          <a href="tel:+919999999999" className="hover:text-blue-600">
-                            +91 99999 99999
+                        <h4 className="text-base font-bold text-white tracking-tight">Ms. Aparnadevi P S</h4>
+                        <p className="text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-2">Training and Placement Officer</p>
+                        <div className="space-y-1 text-sm text-gray-200">
+                          <a href="mailto:pc@mec.ac.in" className="hover:text-white block transition-colors break-all">
+                            pc@mec.ac.in
                           </a>
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <div className="text-2xl">✉️</div>
-                      <div>
-                        <p className="font-semibold text-gray-800">Email</p>
-                        <p className="text-gray-700">
-                          <a href="mailto:placement@college.ac.in" className="hover:text-blue-600">
-                            placement@college.ac.in
+                          <a href="tel:+919447249042" className="hover:text-white block transition-colors font-medium">
+                            +91 94472 49042
                           </a>
-                        </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Chairperson Contact Block */}
+                    <div className="flex gap-4 items-start">
+                      <div className="p-2.5 bg-blue-900/40 border border-blue-800/40 rounded-xl text-blue-400 shrink-0 mt-0.5">
+                        <User className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="text-base font-bold text-white tracking-tight">Krishnaprasad S</h4>
+                        <p className="text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-2">Placement Chairperson</p>
+                        <div className="space-y-1 text-sm text-gray-200">
+                          <a href="mailto:krishnaprasads@mec.ac.in" className="hover:text-white block transition-colors break-all">
+                            krishnaprasads@mec.ac.in
+                          </a>
+                          <a href="tel:+917025318654" className="hover:text-white block transition-colors font-medium">
+                            +91 70253 18654
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Vice Chairperson Contact Block */}
+                    <div className="flex gap-4 items-start">
+                      <div className="p-2.5 bg-blue-900/40 border border-blue-800/40 rounded-xl text-blue-400 shrink-0 mt-0.5">
+                        <User className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="text-base font-bold text-white tracking-tight">Sanganidhi Santhosh</h4>
+                        <p className="text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-2">Placement Vice Chairperson</p>
+                        <div className="space-y-1 text-sm text-gray-200">
+                          <a href="mailto:sanganidhisanthosh@mec.ac.in" className="hover:text-white block transition-colors break-all">
+                            sanganidhisanthosh@mec.ac.in
+                          </a>
+                          <a href="tel:+919447761107" className="hover:text-white block transition-colors font-medium">
+                            +91 94477 61107
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                {/* Office Hours */}
-                <div className="bg-green-50 p-8 rounded-lg shadow-md mb-6">
-                  <h3 className="text-xl font-bold text-green-600 mb-4">Office Hours</h3>
-                  <div className="space-y-2 text-gray-700">
-                    <div className="flex justify-between">
-                      <span>Monday - Friday:</span>
-                      <span className="font-semibold">9:00 AM - 5:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Saturday:</span>
-                      <span className="font-semibold">10:00 AM - 2:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Sunday:</span>
-                      <span className="font-semibold">Closed</span>
-                    </div>
-                  </div>
-                </div>
+            </div>
+          </section>
 
-                {/* Quick Links */}
-                <div className="bg-blue-50 p-8 rounded-lg shadow-md">
-                  <h3 className="text-xl font-bold text-blue-600 mb-4">Quick Links</h3>
-                  <ul className="space-y-2">
-                    <li>
-                      <a href="/brochure.pdf" className="text-blue-600 hover:text-blue-800 font-semibold">
-                        → Download Brochure
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/" className="text-blue-600 hover:text-blue-800 font-semibold">
-                        → Home
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/recruiters" className="text-blue-600 hover:text-blue-800 font-semibold">
-                        → Our Recruiters
-                      </a>
-                    </li>
-                    <li>
-                      <Link href="/statistics" className="text-blue-600 hover:text-blue-800 font-semibold">
-                        → Placement Statistics
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
+          {/* Map Section */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 relative z-10">
+            <div className="bg-white rounded-3xl border border-gray-150 p-4 shadow-xs">
+              <div className="flex items-center gap-2 mb-4 px-2">
+                <MapPin className="w-4 h-4 text-blue-600" />
+                <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">Campus Navigation</span>
+              </div>
+              <div className="w-full rounded-2xl overflow-hidden border border-gray-100 relative group h-[350px] md:h-[450px]">
+                <div className="absolute inset-0 bg-blue-950/5 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none" />
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.9174621430034!2d76.32625297573426!3d10.023676290083321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080c5006491601%3A0xcf23e14245d4694d!2sGovernment%20Model%20Engineering%20College!5e0!3m2!1sen!2sin!4v1714570142834!5m2!1sen!2sin" 
+                  width="100%" 
+                  height="100%" 
+                  style={{ border: 0 }} 
+                  allowFullScreen={true} 
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 w-full h-full grayscale-[15%] group-hover:grayscale-0 transition-all duration-500"
+                />
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Map Section */}
-        <section className="bg-gray-50 py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">Find Us</h2>
-            <div className="bg-gray-300 rounded-lg h-96 flex items-center justify-center">
-              <div className="text-center">
-                <p className="text-gray-700 text-lg">📍 Map will be displayed here</p>
-                <p className="text-gray-600">(Add your Google Maps embed code)</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQs */}
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">
-              Frequently Asked Questions
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-800 mb-3">How can I register for placements?</h3>
-                <p className="text-gray-700 text-sm">
-                  Students can register through the college portal during the registration period. Please
-                  contact the placement office for specific dates and procedures.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-800 mb-3">What is the eligibility criteria?</h3>
-                <p className="text-gray-700 text-sm">
-                  Generally, students from all departments are eligible. Specific companies may have their
-                  own criteria. Check with the placement office for details.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-800 mb-3">How do I prepare for interviews?</h3>
-                <p className="text-gray-700 text-sm">
-                  We conduct mock interviews, technical workshops, and personality development sessions.
-                  Register for these sessions at the placement office.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-800 mb-3">Are internships available?</h3>
-                <p className="text-gray-700 text-sm">
-                  Yes, we facilitate internship opportunities during summer and winter breaks. Check the
-                  placement portal for available positions.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-800 mb-3">How can companies recruit from us?</h3>
-                <p className="text-gray-700 text-sm">
-                  Companies can contact our placement cell with their recruitment requirements. We will
-                  facilitate the entire process.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-800 mb-3">What are the placement statistics?</h3>
-                <p className="text-gray-700 text-sm">
-                  Visit our recruiters page or download our brochure for detailed placement statistics,
-                  package information, and other data.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
       <Footer />
     </>

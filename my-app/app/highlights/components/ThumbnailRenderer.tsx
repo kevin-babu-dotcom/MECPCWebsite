@@ -24,10 +24,16 @@ export const ThumbnailRenderer: React.FC<ThumbnailRendererProps> = ({
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    let isMounted = true;
+
     // If we already have a thumbnail URL, use it
     if (thumbnailUrl) {
-      setDisplayUrl(thumbnailUrl);
-      setError(false);
+      setTimeout(() => {
+        if (isMounted) {
+          setDisplayUrl(thumbnailUrl);
+          setError(false);
+        }
+      }, 0);
       return;
     }
 
@@ -39,7 +45,11 @@ export const ThumbnailRenderer: React.FC<ThumbnailRendererProps> = ({
     // If pdfUrl is actually an image (e.g. .jpg, .png), use it directly
     const cleanUrl = pdfUrl.split('?')[0].toLowerCase();
     if (cleanUrl.endsWith('.jpg') || cleanUrl.endsWith('.jpeg') || cleanUrl.endsWith('.png') || cleanUrl.endsWith('.webp')) {
-      setDisplayUrl(pdfUrl);
+      setTimeout(() => {
+        if (isMounted) {
+          setDisplayUrl(pdfUrl);
+        }
+      }, 0);
       return;
     }
 
@@ -48,7 +58,6 @@ export const ThumbnailRenderer: React.FC<ThumbnailRendererProps> = ({
       return;
     }
 
-    let isMounted = true;
     async function generateThumbnail() {
       if (!isMounted) return;
       setGenerating(true);
@@ -137,7 +146,7 @@ export const ThumbnailRenderer: React.FC<ThumbnailRendererProps> = ({
           fill
           sizes="(max-width: 768px) 100vw, 300px"
           className="object-cover group-hover:scale-102 transition-transform duration-500"
-          unoptimized={displayUrl.startsWith('data:')}
+          unoptimized={true}
         />
       </div>
     );
