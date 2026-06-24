@@ -7,10 +7,11 @@ interface FeaturedContentProps {
   item: Publication;
   categoryLabel: string;
   metaText: string;
-  pdfUrl: string;
+  pdfUrl?: string;
   description: string;
   accentColor?: 'blue' | 'indigo';
   onThumbnailGenerated?: (id: string, dataUrl: string) => void;
+  children?: React.ReactNode;
 }
 
 export const FeaturedContent: React.FC<FeaturedContentProps> = ({
@@ -21,6 +22,7 @@ export const FeaturedContent: React.FC<FeaturedContentProps> = ({
   description,
   accentColor = 'blue',
   onThumbnailGenerated,
+  children,
 }) => {
   const bgColors = {
     blue: 'bg-blue-50/50 border-blue-100',
@@ -64,15 +66,23 @@ export const FeaturedContent: React.FC<FeaturedContentProps> = ({
             {description}
           </p>
 
-          <div className="flex gap-4 pt-2">
-            <a
-              href={pdfUrl}
-              download
-              className="flex items-center gap-2 bg-[#0e1d3c] hover:bg-blue-950 text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-sm active:scale-98"
-            >
-              <Download className="w-4 h-4" /> Download PDF Edition
-            </a>
-          </div>
+          {pdfUrl && (
+            <div className="flex gap-4 pt-2">
+              <a
+                href={pdfUrl}
+                download
+                className="flex items-center gap-2 bg-[#0e1d3c] hover:bg-blue-950 text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-sm active:scale-98"
+              >
+                <Download className="w-4 h-4" /> Download PDF Edition
+              </a>
+            </div>
+          )}
+
+          {children && (
+            <div className="flex flex-wrap gap-3 pt-2">
+              {children}
+            </div>
+          )}
         </div>
       </div>
     </div>

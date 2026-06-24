@@ -394,7 +394,30 @@ export default function Highlights() {
                       description="Live metric recaps and highlight logs showcasing placement data distributions and major industrial corporate milestones."
                       accentColor="indigo"
                       onThumbnailGenerated={handleThumbnailGenerated}
-                    />
+                    >
+                      {featuredSnapshot.linkedinUrl && (
+                        <a
+                          href={featuredSnapshot.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 bg-[#0A66C2] hover:bg-[#084d92] text-white px-5 py-3 rounded-xl text-xs font-bold transition shadow-sm active:scale-98"
+                        >
+                          <LinkedinIcon className="w-4 h-4" /> Visit LinkedIn Post
+                        </a>
+                      )}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDownloadImage(
+                            featuredSnapshot.imageUrl,
+                            `${featuredSnapshot.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.png`
+                          );
+                        }}
+                        className="flex items-center gap-2 bg-gray-50 hover:bg-blue-600 hover:text-white border border-gray-200 hover:border-transparent text-gray-700 px-5 py-3 rounded-xl text-xs font-bold transition shadow-sm active:scale-98 cursor-pointer"
+                      >
+                        <Download className="w-4 h-4" /> Download Snapshot
+                      </button>
+                    </FeaturedContent>
                   </div>
                 )}
 
