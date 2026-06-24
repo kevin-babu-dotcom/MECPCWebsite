@@ -20,6 +20,8 @@ export interface MecianIssue extends Publication {
 export interface Snapshot extends Publication {
   imageUrl: string;
   date: string;
+  isFeatured: boolean;
+  linkedinUrl?: string | null;
 }
 
 // API Response Wrappers for Pagination
