@@ -296,8 +296,8 @@ export default function About() {
             {/* Principal Card */}
             <div className="bg-white rounded-3xl border border-gray-150 p-8 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between">
               <div className="space-y-6">
-                <div className="grid grid-cols-12 gap-6 items-center">
-                  <div className="col-span-4 relative aspect-square rounded-2xl overflow-hidden shadow-md flex-shrink-0">
+                <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                  <div className="w-32 h-32 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 relative rounded-2xl overflow-hidden shadow-md shrink-0">
                     {principal.image ? (
                       <Image src={principal.image} alt={principal.name} fill className="object-cover" />
                     ) : (
@@ -306,8 +306,8 @@ export default function About() {
                       </div>
                     )}
                   </div>
-                  <div className="col-span-8">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-blue-600 flex items-center gap-1 mb-1">
+                  <div className="flex-1">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-blue-600 flex items-center justify-center sm:justify-start gap-1 mb-1">
                       <Award className="w-3.5 h-3.5" /> Director
                     </span>
                     <h3 className="text-lg md:text-xl font-bold text-gray-900 leading-snug">{principal.name}</h3>
@@ -327,12 +327,12 @@ export default function About() {
                 </span>
               </div>
             </div>
-
+ 
             {/* TPO Card */}
             <div className="bg-white rounded-3xl border border-gray-150 p-8 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between">
               <div className="space-y-6">
-                <div className="grid grid-cols-12 gap-6 items-center">
-                  <div className="col-span-4 relative aspect-square rounded-2xl overflow-hidden shadow-md flex-shrink-0">
+                <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                  <div className="w-32 h-32 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 relative rounded-2xl overflow-hidden shadow-md shrink-0">
                     {tpo.image ? (
                       <Image src={tpo.image} alt={tpo.name} fill className="object-cover" />
                     ) : (
@@ -341,8 +341,8 @@ export default function About() {
                       </div>
                     )}
                   </div>
-                  <div className="col-span-8">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-blue-600 flex items-center gap-1 mb-1">
+                  <div className="flex-1">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-blue-600 flex items-center justify-center sm:justify-start gap-1 mb-1">
                       <Shield className="w-3.5 h-3.5" /> Operations Head
                     </span>
                     <h3 className="text-lg md:text-xl font-bold text-gray-900 leading-snug">{tpo.name}</h3>

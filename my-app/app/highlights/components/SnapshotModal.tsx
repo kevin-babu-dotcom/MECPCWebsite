@@ -32,7 +32,7 @@ export const SnapshotModal: React.FC<SnapshotModalProps> = ({
         onClick={(e) => e.stopPropagation()} // Stop propagation from backdrop close clicks
       >
         {/* Left Side: Large Visual Preview Area */}
-        <div className="relative flex-1 bg-gray-950 flex items-center justify-center p-4 min-h-[300px] md:min-h-[500px]">
+        <div className="relative flex-1 bg-gray-950 flex items-center justify-center p-4 min-h-[220px] md:min-h-[500px]">
           <div className="relative w-full h-full aspect-[4/3] md:aspect-auto md:h-[60vh] max-h-[550px] overflow-hidden rounded-lg">
             <Image
               src={snapshot.imageUrl}

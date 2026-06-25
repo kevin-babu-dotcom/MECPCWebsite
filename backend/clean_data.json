@@ -1,0 +1,2722 @@
+[
+  {
+    "model": "core.company",
+    "pk": 1,
+    "fields": {
+      "name": "Google",
+      "website": "https://google.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/google.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-16T18:59:23.057Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 2,
+    "fields": {
+      "name": "Amazon",
+      "website": "https://amazon.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/amazon.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.853Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 3,
+    "fields": {
+      "name": "Microsoft",
+      "website": "https://microsoft.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/microsoft.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.863Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 4,
+    "fields": {
+      "name": "Oracle",
+      "website": "https://oracle.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/oracle.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.865Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 5,
+    "fields": {
+      "name": "IBM",
+      "website": "https://ibm.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ibm.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.866Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 6,
+    "fields": {
+      "name": "Intuit",
+      "website": "https://intuit.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/intuit.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.868Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 7,
+    "fields": {
+      "name": "Amadeus",
+      "website": "https://amadeus.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/amadeus.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.870Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 8,
+    "fields": {
+      "name": "Infosys",
+      "website": "https://infosys.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/infosys.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.872Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 9,
+    "fields": {
+      "name": "Wipro",
+      "website": "https://wipro.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/wipro.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.873Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 10,
+    "fields": {
+      "name": "Cognizant",
+      "website": "https://cognizant.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/cognizant.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.875Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 11,
+    "fields": {
+      "name": "TCS",
+      "website": "https://tcs.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/tcs.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.876Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 12,
+    "fields": {
+      "name": "Zoho",
+      "website": "https://zoho.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/zoho.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.878Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 13,
+    "fields": {
+      "name": "Capgemini",
+      "website": "https://capgemini.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/capgemini.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T18:35:56.880Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 14,
+    "fields": {
+      "name": "NVIDIA",
+      "website": "https://nvidia.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/nvidia.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.882Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 15,
+    "fields": {
+      "name": "Intel",
+      "website": "https://intel.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/intel.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.883Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 16,
+    "fields": {
+      "name": "Synopsys",
+      "website": "https://synopsys.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/synopsys.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.884Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 17,
+    "fields": {
+      "name": "Broadcom",
+      "website": "https://broadcom.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/broadcom.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.885Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 18,
+    "fields": {
+      "name": "Ericsson",
+      "website": "https://ericsson.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ericsson.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.887Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 19,
+    "fields": {
+      "name": "Nokia",
+      "website": "https://nokia.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/nokia.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.888Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 20,
+    "fields": {
+      "name": "Tismo",
+      "website": "https://tismo.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/tismo.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.889Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 21,
+    "fields": {
+      "name": "Cadence Design Systems",
+      "website": "https://cadence.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/cadence.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T18:35:56.890Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 22,
+    "fields": {
+      "name": "GE",
+      "website": "https://ge.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ge.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T18:35:56.891Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 23,
+    "fields": {
+      "name": "Siemens",
+      "website": "https://siemens.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/siemens.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T18:35:56.893Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 24,
+    "fields": {
+      "name": "Schneider Electric",
+      "website": "https://se.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/se.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T18:35:56.894Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 25,
+    "fields": {
+      "name": "Larsen & Toubro",
+      "website": "https://larsentoubro.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/larsentoubro.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T18:35:56.896Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 26,
+    "fields": {
+      "name": "ABB",
+      "website": "https://abb.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/abb.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T18:35:56.898Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 27,
+    "fields": {
+      "name": "TATA Power",
+      "website": "https://tatapower.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/tatapower.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T18:35:56.900Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 28,
+    "fields": {
+      "name": "GE Healthcare",
+      "website": "https://gehealthcare.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/gehealthcare.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T18:35:56.901Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 29,
+    "fields": {
+      "name": "Siemens Healthineers",
+      "website": "https://siemens-healthineers.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/siemens-healthineers.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T18:35:56.903Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 30,
+    "fields": {
+      "name": "Philips",
+      "website": "https://philips.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/philips.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T18:35:56.904Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 31,
+    "fields": {
+      "name": "Abbott",
+      "website": "https://abbott.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/abbott.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T18:35:56.905Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 32,
+    "fields": {
+      "name": "Medtronic",
+      "website": "https://medtronic.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/medtronic.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T18:35:56.906Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 33,
+    "fields": {
+      "name": "Bosch",
+      "website": "https://bosch.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/bosch.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T18:35:56.907Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 34,
+    "fields": {
+      "name": "Royal Enfield",
+      "website": "https://royalenfield.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/royalenfield.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T18:35:56.908Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 35,
+    "fields": {
+      "name": "MRF",
+      "website": "https://mrftyres.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/mrftyres.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T18:35:56.910Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 36,
+    "fields": {
+      "name": "Saint Gobain",
+      "website": "https://saint-gobain.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/saint-gobain.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T18:35:56.911Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 37,
+    "fields": {
+      "name": "Ather Energy",
+      "website": "https://atherenergy.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/atherenergy.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T18:35:56.913Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 38,
+    "fields": {
+      "name": "Aays",
+      "website": "https://aays.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/aays.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.144Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 39,
+    "fields": {
+      "name": "Abilytics",
+      "website": "https://abilytics.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/abilytics.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.184Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 40,
+    "fields": {
+      "name": "alphaEdge",
+      "website": "https://alphaedge.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/alphaedge.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.189Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 41,
+    "fields": {
+      "name": "Anora Labs",
+      "website": "https://anoralabs.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/anoralabs.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.192Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 42,
+    "fields": {
+      "name": "Armada",
+      "website": "https://armada.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/armada.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.196Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 43,
+    "fields": {
+      "name": "Art Of Consulting",
+      "website": "https://artofconsulting.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/artofconsulting.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.201Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 44,
+    "fields": {
+      "name": "Beats Medical Systems",
+      "website": "https://beatsmedicalsystems.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/beatsmedicalsystems.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T19:41:07.207Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 45,
+    "fields": {
+      "name": "Bompix Mori IT solution",
+      "website": "https://bompixmoriitsolution.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/bompixmoriitsolution.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.211Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 46,
+    "fields": {
+      "name": "CareStack",
+      "website": "https://carestack.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/carestack.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.214Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 47,
+    "fields": {
+      "name": "Cavotec",
+      "website": "https://cavotec.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/cavotec.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.221Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 48,
+    "fields": {
+      "name": "Cloudium",
+      "website": "https://cloudium.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/cloudium.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.224Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 49,
+    "fields": {
+      "name": "Deloitte",
+      "website": "https://deloitte.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/deloitte.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.228Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 50,
+    "fields": {
+      "name": "Digital Core Technologies",
+      "website": "https://digitalcoretechnologies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/digitalcoretechnologies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.231Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 51,
+    "fields": {
+      "name": "Elxir India",
+      "website": "https://elxirindia.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/elxirindia.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T19:41:07.240Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 52,
+    "fields": {
+      "name": "enProducts",
+      "website": "https://enproducts.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/enproducts.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T19:41:07.244Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 53,
+    "fields": {
+      "name": "Envestnet",
+      "website": "https://envestnet.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/envestnet.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.248Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 54,
+    "fields": {
+      "name": "Experion Technolgies",
+      "website": "https://experiontechnolgies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/experiontechnolgies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.253Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 55,
+    "fields": {
+      "name": "FactSet",
+      "website": "https://factset.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/factset.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.257Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 56,
+    "fields": {
+      "name": "Foodhub",
+      "website": "https://foodhub.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/foodhub.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.261Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 57,
+    "fields": {
+      "name": "Fortytwosquare Solutions",
+      "website": "https://fortytwosquaresolutions.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/fortytwosquaresolutions.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.264Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 58,
+    "fields": {
+      "name": "Gadgeon Systems",
+      "website": "https://gadgeonsystems.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/gadgeonsystems.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.270Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 59,
+    "fields": {
+      "name": "Gemba Concepts",
+      "website": "https://gembaconcepts.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/gembaconcepts.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T19:41:07.274Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 60,
+    "fields": {
+      "name": "H&R Block India",
+      "website": "https://hrblockindia.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/hrblockindia.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.277Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 61,
+    "fields": {
+      "name": "HCL Technologies",
+      "website": "https://hcltechnologies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/hcltechnologies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.281Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 62,
+    "fields": {
+      "name": "Healthware",
+      "website": "https://healthware.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/healthware.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T19:41:07.288Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 63,
+    "fields": {
+      "name": "IBM Consulting",
+      "website": "https://ibmconsulting.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ibmconsulting.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.295Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 64,
+    "fields": {
+      "name": "Ignitarium Technology Solutions",
+      "website": "https://ignitariumtechnologysolutions.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ignitariumtechnologysolutions.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.301Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 65,
+    "fields": {
+      "name": "Infraspec",
+      "website": "https://infraspec.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/infraspec.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.308Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 66,
+    "fields": {
+      "name": "Innovin Labs",
+      "website": "https://innovinlabs.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/innovinlabs.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.312Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 67,
+    "fields": {
+      "name": "Insight",
+      "website": "https://insight.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/insight.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.316Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 68,
+    "fields": {
+      "name": "Kalkitech",
+      "website": "https://kalkitech.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/kalkitech.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.321Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 69,
+    "fields": {
+      "name": "Kantar",
+      "website": "https://kantar.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/kantar.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.324Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 70,
+    "fields": {
+      "name": "KeyValue Software Systems",
+      "website": "https://keyvaluesoftwaresystems.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/keyvaluesoftwaresystems.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.327Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 71,
+    "fields": {
+      "name": "KnowBe4",
+      "website": "https://knowbe4.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/knowbe4.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.333Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 72,
+    "fields": {
+      "name": "KSB MIL Controls",
+      "website": "https://ksbmilcontrols.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ksbmilcontrols.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T19:41:07.338Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 73,
+    "fields": {
+      "name": "Leeway Biomedical.",
+      "website": "https://leewaybiomedical.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/leewaybiomedical.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T19:41:07.345Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 74,
+    "fields": {
+      "name": "Lifesight Technologies",
+      "website": "https://lifesighttechnologies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/lifesighttechnologies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.350Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 75,
+    "fields": {
+      "name": "Litmus7 Systems Consulting",
+      "website": "https://litmus7systemsconsulting.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/litmus7systemsconsulting.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.354Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 76,
+    "fields": {
+      "name": "LTIMindtree",
+      "website": "https://ltimindtree.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ltimindtree.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.357Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 77,
+    "fields": {
+      "name": "MathCo",
+      "website": "https://mathco.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/mathco.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.361Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 78,
+    "fields": {
+      "name": "Mitsogo",
+      "website": "https://mitsogo.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/mitsogo.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.364Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 79,
+    "fields": {
+      "name": "Mozilor Technologies",
+      "website": "https://mozilortechnologies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/mozilortechnologies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.370Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 80,
+    "fields": {
+      "name": "Mu Sigma",
+      "website": "https://musigma.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/musigma.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EEE",
+      "created_at": "2026-06-23T19:41:07.374Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 81,
+    "fields": {
+      "name": "Nalashaa Solutions",
+      "website": "https://nalashaasolutions.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/nalashaasolutions.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.377Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 82,
+    "fields": {
+      "name": "NOV",
+      "website": "https://nov.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/nov.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.381Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 83,
+    "fields": {
+      "name": "OneTwenty",
+      "website": "https://onetwenty.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/onetwenty.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.387Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 84,
+    "fields": {
+      "name": "Orion Innovations",
+      "website": "https://orioninnovations.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/orioninnovations.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.393Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 85,
+    "fields": {
+      "name": "People10 Technologies",
+      "website": "https://people10technologies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/people10technologies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.397Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 86,
+    "fields": {
+      "name": "Prevalent AI",
+      "website": "https://prevalentai.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/prevalentai.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.402Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 87,
+    "fields": {
+      "name": "Reizend",
+      "website": "https://reizend.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/reizend.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.406Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 88,
+    "fields": {
+      "name": "Rently",
+      "website": "https://rently.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/rently.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.410Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 89,
+    "fields": {
+      "name": "Revature",
+      "website": "https://revature.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/revature.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.413Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 90,
+    "fields": {
+      "name": "Seven Islands Shipping",
+      "website": "https://sevenislandsshipping.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/sevenislandsshipping.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ME",
+      "created_at": "2026-06-23T19:41:07.424Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 91,
+    "fields": {
+      "name": "Skellam AI",
+      "website": "https://skellamai.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/skellamai.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.427Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 92,
+    "fields": {
+      "name": "SmartHMS",
+      "website": "https://smarthms.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/smarthms.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.430Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 93,
+    "fields": {
+      "name": "SOTI",
+      "website": "https://soti.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/soti.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.436Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 94,
+    "fields": {
+      "name": "South Indian Bank",
+      "website": "https://southindianbank.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/southindianbank.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.440Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 95,
+    "fields": {
+      "name": "Storeys Real Estate",
+      "website": "https://storeysrealestate.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/storeysrealestate.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.442Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 96,
+    "fields": {
+      "name": "SurveySparrow",
+      "website": "https://surveysparrow.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/surveysparrow.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.445Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 97,
+    "fields": {
+      "name": "Techvantage AI",
+      "website": "https://techvantageai.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/techvantageai.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "EBE",
+      "created_at": "2026-06-23T19:41:07.454Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 98,
+    "fields": {
+      "name": "UST",
+      "website": "https://ust.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/ust.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.458Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 99,
+    "fields": {
+      "name": "UVJ Technologies",
+      "website": "https://uvjtechnologies.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/uvjtechnologies.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.461Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 100,
+    "fields": {
+      "name": "Vayavya Labs",
+      "website": "https://vayavyalabs.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/vayavyalabs.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.464Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 101,
+    "fields": {
+      "name": "Verteil",
+      "website": "https://verteil.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/verteil.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.470Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 102,
+    "fields": {
+      "name": "VVDN",
+      "website": "https://vvdn.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/vvdn.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.473Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 103,
+    "fields": {
+      "name": "wizr.ai",
+      "website": "https://wizrai.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/wizrai.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.477Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 104,
+    "fields": {
+      "name": "Xalten Systems",
+      "website": "https://xaltensystems.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/xaltensystems.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "ECE",
+      "created_at": "2026-06-23T19:41:07.480Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 105,
+    "fields": {
+      "name": "Zero Pixels",
+      "website": "https://zeropixels.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/zeropixels.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.485Z"
+    }
+  },
+  {
+    "model": "core.company",
+    "pk": 106,
+    "fields": {
+      "name": "Zimble Systems",
+      "website": "https://zimblesystems.com",
+      "logo_url": "https://cdn.brandfetch.io/domain/zimblesystems.com?c=1idb7pAWITR-MVG6I_t",
+      "manual_logo": "",
+      "logo_source": "AUTO",
+      "core": "CSE",
+      "created_at": "2026-06-23T19:41:07.490Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 1,
+    "fields": {
+      "year": 2026,
+      "company": 38,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.170Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 2,
+    "fields": {
+      "year": 2026,
+      "company": 39,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.187Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 3,
+    "fields": {
+      "year": 2026,
+      "company": 40,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.190Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 4,
+    "fields": {
+      "year": 2026,
+      "company": 41,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.194Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 5,
+    "fields": {
+      "year": 2026,
+      "company": 42,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.197Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 6,
+    "fields": {
+      "year": 2026,
+      "company": 43,
+      "cse": 1,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 1,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.203Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 7,
+    "fields": {
+      "year": 2026,
+      "company": 44,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 2,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.209Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 8,
+    "fields": {
+      "year": 2026,
+      "company": 45,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.213Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 9,
+    "fields": {
+      "year": 2026,
+      "company": 46,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.218Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 10,
+    "fields": {
+      "year": 2026,
+      "company": 47,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.222Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 11,
+    "fields": {
+      "year": 2026,
+      "company": 48,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.226Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 12,
+    "fields": {
+      "year": 2026,
+      "company": 49,
+      "cse": 16,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.229Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 13,
+    "fields": {
+      "year": 2026,
+      "company": 50,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.236Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 14,
+    "fields": {
+      "year": 2026,
+      "company": 51,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.243Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 15,
+    "fields": {
+      "year": 2026,
+      "company": 52,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 1,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.246Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 16,
+    "fields": {
+      "year": 2026,
+      "company": 53,
+      "cse": 2,
+      "ece": 2,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.251Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 17,
+    "fields": {
+      "year": 2026,
+      "company": 54,
+      "cse": 4,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.256Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 18,
+    "fields": {
+      "year": 2026,
+      "company": 55,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.259Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 19,
+    "fields": {
+      "year": 2026,
+      "company": 56,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.262Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 20,
+    "fields": {
+      "year": 2026,
+      "company": 57,
+      "cse": 0,
+      "ece": 2,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.267Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 21,
+    "fields": {
+      "year": 2026,
+      "company": 58,
+      "cse": 6,
+      "ece": 4,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.272Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 22,
+    "fields": {
+      "year": 2026,
+      "company": 59,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.275Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 23,
+    "fields": {
+      "year": 2026,
+      "company": 60,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.279Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 24,
+    "fields": {
+      "year": 2026,
+      "company": 61,
+      "cse": 0,
+      "ece": 22,
+      "eee": 2,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.285Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 25,
+    "fields": {
+      "year": 2026,
+      "company": 62,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 6,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.290Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 26,
+    "fields": {
+      "year": 2026,
+      "company": 5,
+      "cse": 10,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.293Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 27,
+    "fields": {
+      "year": 2026,
+      "company": 63,
+      "cse": 4,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.297Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 28,
+    "fields": {
+      "year": 2026,
+      "company": 64,
+      "cse": 2,
+      "ece": 2,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.303Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 29,
+    "fields": {
+      "year": 2026,
+      "company": 8,
+      "cse": 14,
+      "ece": 4,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.306Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 30,
+    "fields": {
+      "year": 2026,
+      "company": 65,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.310Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 31,
+    "fields": {
+      "year": 2026,
+      "company": 66,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.313Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 32,
+    "fields": {
+      "year": 2026,
+      "company": 67,
+      "cse": 4,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.319Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 33,
+    "fields": {
+      "year": 2026,
+      "company": 68,
+      "cse": 3,
+      "ece": 1,
+      "eee": 1,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.322Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 34,
+    "fields": {
+      "year": 2026,
+      "company": 69,
+      "cse": 3,
+      "ece": 3,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.326Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 35,
+    "fields": {
+      "year": 2026,
+      "company": 70,
+      "cse": 4,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.329Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 36,
+    "fields": {
+      "year": 2026,
+      "company": 71,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.336Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 37,
+    "fields": {
+      "year": 2026,
+      "company": 72,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.340Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 38,
+    "fields": {
+      "year": 2026,
+      "company": 25,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.343Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 39,
+    "fields": {
+      "year": 2026,
+      "company": 73,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 2,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.346Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 40,
+    "fields": {
+      "year": 2026,
+      "company": 74,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.352Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 41,
+    "fields": {
+      "year": 2026,
+      "company": 75,
+      "cse": 19,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.356Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 42,
+    "fields": {
+      "year": 2026,
+      "company": 76,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.359Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 43,
+    "fields": {
+      "year": 2026,
+      "company": 77,
+      "cse": 1,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.363Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 44,
+    "fields": {
+      "year": 2026,
+      "company": 78,
+      "cse": 4,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.368Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 45,
+    "fields": {
+      "year": 2026,
+      "company": 79,
+      "cse": 2,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.372Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 46,
+    "fields": {
+      "year": 2026,
+      "company": 80,
+      "cse": 0,
+      "ece": 0,
+      "eee": 1,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.375Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 47,
+    "fields": {
+      "year": 2026,
+      "company": 81,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.379Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 48,
+    "fields": {
+      "year": 2026,
+      "company": 82,
+      "cse": 2,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.385Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 49,
+    "fields": {
+      "year": 2026,
+      "company": 83,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.388Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 50,
+    "fields": {
+      "year": 2026,
+      "company": 4,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.391Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 51,
+    "fields": {
+      "year": 2026,
+      "company": 84,
+      "cse": 9,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.395Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 52,
+    "fields": {
+      "year": 2026,
+      "company": 85,
+      "cse": 11,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.399Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 53,
+    "fields": {
+      "year": 2026,
+      "company": 86,
+      "cse": 1,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.404Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 54,
+    "fields": {
+      "year": 2026,
+      "company": 87,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.408Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 55,
+    "fields": {
+      "year": 2026,
+      "company": 88,
+      "cse": 5,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.411Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 56,
+    "fields": {
+      "year": 2026,
+      "company": 89,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.415Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 57,
+    "fields": {
+      "year": 2026,
+      "company": 36,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.419Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 58,
+    "fields": {
+      "year": 2026,
+      "company": 24,
+      "cse": 0,
+      "ece": 0,
+      "eee": 3,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.422Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 59,
+    "fields": {
+      "year": 2026,
+      "company": 90,
+      "cse": 0,
+      "ece": 0,
+      "eee": 5,
+      "ebe": 0,
+      "me": 8,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.425Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 60,
+    "fields": {
+      "year": 2026,
+      "company": 91,
+      "cse": 4,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.429Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 61,
+    "fields": {
+      "year": 2026,
+      "company": 92,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.433Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 62,
+    "fields": {
+      "year": 2026,
+      "company": 93,
+      "cse": 6,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.438Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 63,
+    "fields": {
+      "year": 2026,
+      "company": 94,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.441Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 64,
+    "fields": {
+      "year": 2026,
+      "company": 95,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.444Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 65,
+    "fields": {
+      "year": 2026,
+      "company": 96,
+      "cse": 1,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.447Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 66,
+    "fields": {
+      "year": 2026,
+      "company": 11,
+      "cse": 6,
+      "ece": 4,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.452Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 67,
+    "fields": {
+      "year": 2026,
+      "company": 97,
+      "cse": 0,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 1,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.456Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 68,
+    "fields": {
+      "year": 2026,
+      "company": 98,
+      "cse": 6,
+      "ece": 2,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.460Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 69,
+    "fields": {
+      "year": 2026,
+      "company": 99,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.463Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 70,
+    "fields": {
+      "year": 2026,
+      "company": 100,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.468Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 71,
+    "fields": {
+      "year": 2026,
+      "company": 101,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.472Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 72,
+    "fields": {
+      "year": 2026,
+      "company": 102,
+      "cse": 0,
+      "ece": 1,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.475Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 73,
+    "fields": {
+      "year": 2026,
+      "company": 103,
+      "cse": 1,
+      "ece": 4,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.478Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 74,
+    "fields": {
+      "year": 2026,
+      "company": 104,
+      "cse": 1,
+      "ece": 5,
+      "eee": 0,
+      "ebe": 0,
+      "me": 1,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.482Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 75,
+    "fields": {
+      "year": 2026,
+      "company": 105,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.488Z"
+    }
+  },
+  {
+    "model": "core.placementstatistics",
+    "pk": 76,
+    "fields": {
+      "year": 2026,
+      "company": 106,
+      "cse": 3,
+      "ece": 0,
+      "eee": 0,
+      "ebe": 0,
+      "me": 0,
+      "stats_json": {},
+      "created_at": "2026-06-23T19:41:07.492Z"
+    }
+  },
+  {
+    "model": "core.placementbrochure",
+    "pk": 2,
+    "fields": {
+      "year": "2027",
+      "pdf": "placement_brochures/PB_PC2K27.pdf",
+      "thumbnail": "placement_brochure_thumbnails/2027.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": true,
+      "created_at": "2026-06-16T13:24:20.679Z",
+      "updated_at": "2026-06-24T15:28:12.988Z"
+    }
+  },
+  {
+    "model": "core.placementbrochure",
+    "pk": 3,
+    "fields": {
+      "year": "2026",
+      "pdf": "placement_brochures/PB_PC2K26.pdf",
+      "thumbnail": "placement_brochure_thumbnails/2026.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": false,
+      "created_at": "2026-06-24T15:27:52.172Z",
+      "updated_at": "2026-06-24T15:27:52.172Z"
+    }
+  },
+  {
+    "model": "core.placementbrochure",
+    "pk": 4,
+    "fields": {
+      "year": "2025",
+      "pdf": "placement_brochures/PlacementBrochure2k25_36AQhWB.pdf",
+      "thumbnail": "placement_brochure_thumbnails/2025.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": false,
+      "created_at": "2026-06-24T15:28:40.177Z",
+      "updated_at": "2026-06-24T15:28:40.177Z"
+    }
+  },
+  {
+    "model": "core.placementbrochure",
+    "pk": 5,
+    "fields": {
+      "year": "2024",
+      "pdf": "placement_brochures/PlacementBrochure2k24.pdf",
+      "thumbnail": "placement_brochure_thumbnails/2024.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": false,
+      "created_at": "2026-06-24T15:29:07.370Z",
+      "updated_at": "2026-06-24T15:29:07.371Z"
+    }
+  },
+  {
+    "model": "core.mecian",
+    "pk": 1,
+    "fields": {
+      "volume": 17,
+      "issue": 4,
+      "month": "May",
+      "year": 2026,
+      "pdf": "mecians/The_MECian_-_May_2026.pdf",
+      "thumbnail": "mecian_thumbnails/2026.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": true,
+      "created_at": "2026-06-24T16:21:49.530Z",
+      "updated_at": "2026-06-24T16:21:49.530Z"
+    }
+  },
+  {
+    "model": "core.mecian",
+    "pk": 2,
+    "fields": {
+      "volume": 17,
+      "issue": 3,
+      "month": "April",
+      "year": 2026,
+      "pdf": "mecians/The_MECian_-__April_2026.pdf",
+      "thumbnail": "mecian_thumbnails/2026_WmnagpF.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": false,
+      "created_at": "2026-06-24T16:23:18.270Z",
+      "updated_at": "2026-06-24T16:23:18.270Z"
+    }
+  },
+  {
+    "model": "core.mecian",
+    "pk": 3,
+    "fields": {
+      "volume": 17,
+      "issue": 2,
+      "month": "February",
+      "year": 2026,
+      "pdf": "mecians/The_MECian_-_February_2026.pdf",
+      "thumbnail": "mecian_thumbnails/2026_DYuL5Jb.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": false,
+      "created_at": "2026-06-24T16:23:41.022Z",
+      "updated_at": "2026-06-24T16:23:41.022Z"
+    }
+  },
+  {
+    "model": "core.mecian",
+    "pk": 4,
+    "fields": {
+      "volume": 17,
+      "issue": 1,
+      "month": "November",
+      "year": 2026,
+      "pdf": "mecians/The_MECian_-_November_2025.pdf",
+      "thumbnail": "mecian_thumbnails/2026_ler37nW.png",
+      "thumbnail_source": "AUTO",
+      "is_featured": false,
+      "created_at": "2026-06-24T16:24:08.426Z",
+      "updated_at": "2026-06-24T16:24:08.426Z"
+    }
+  },
+  {
+    "model": "core.snapshot",
+    "pk": 1,
+    "fields": {
+      "date": "2026-03-16",
+      "title": "Mid Season Snapshot 2026",
+      "snapshot_type": "MID",
+      "image": "snapshots/Placement_Snapshot_-_2026_3.png",
+      "is_featured": true,
+      "linkedin_url": "https://www.linkedin.com",
+      "created_at": "2026-06-24T18:59:18.500Z"
+    }
+  },
+  {
+    "model": "core.snapshot",
+    "pk": 2,
+    "fields": {
+      "date": "2026-06-24",
+      "title": "Snapshot 2025 End Season",
+      "snapshot_type": "END",
+      "image": "snapshots/Snapshot_-_11.jpeg",
+      "is_featured": false,
+      "linkedin_url": "https://www.linkedin.com",
+      "created_at": "2026-06-24T19:52:28.288Z"
+    }
+  },
+  {
+    "model": "core.contactmessage",
+    "pk": 1,
+    "fields": {
+      "name": "Test User",
+      "email": "test@example.com",
+      "phone": "+919999999999",
+      "subject": "placement",
+      "message": "Test message",
+      "created_at": "2026-06-23T11:32:09.285Z"
+    }
+  },
+  {
+    "model": "core.contactmessage",
+    "pk": 2,
+    "fields": {
+      "name": "Kevin Babu",
+      "email": "kevinbabu.mec@gmail.com",
+      "phone": "7306081142",
+      "subject": "recruitment",
+      "message": "hi",
+      "created_at": "2026-06-23T11:38:14.953Z"
+    }
+  },
+  {
+    "model": "core.contactmessage",
+    "pk": 3,
+    "fields": {
+      "name": "Kevin Babu",
+      "email": "kevinbabu.mec@gmail.com",
+      "phone": "7306081142",
+      "subject": "placement",
+      "message": "hiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "created_at": "2026-06-23T11:44:31.586Z"
+    }
+  },
+  {
+    "model": "core.contactmessage",
+    "pk": 4,
+    "fields": {
+      "name": "Test Recruiter",
+      "email": "recruiter@example.com",
+      "phone": "9876543210",
+      "subject": "recruitment",
+      "message": "Test message from API verification",
+      "created_at": "2026-06-24T19:13:52.417Z"
+    }
+  },
+  {
+    "model": "core.contactmessage",
+    "pk": 5,
+    "fields": {
+      "name": "Test Recruiter",
+      "email": "recruiter@example.com",
+      "phone": "9876543210",
+      "subject": "placement",
+      "message": "Test message from browser subagent verification",
+      "created_at": "2026-06-24T19:15:18.789Z"
+    }
+  }
+]

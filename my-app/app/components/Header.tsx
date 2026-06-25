@@ -2,32 +2,16 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-
+import { useState } from 'react';
+import { useBrochureUrl } from '@/lib/useBrochureUrl';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // 1. Add state to hold the fetched URL
-const [brochureUrl, setBrochureUrl] = useState('/brochure.pdf'); // fallback
-
-// 2. Fetch on mount
-useEffect(() => {
-  fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api'}/placement-brochures/?isFeatured=true&page=1&pageSize=1`)
-    .then(res => res.json())
-    .then(data => {
-      if (data.items?.[0]?.pdfUrl) {
-        setBrochureUrl(data.items[0].pdfUrl);
-      }
-    })
-    .catch(() => {}); // silently keep the static fallback
-}, []);
-
-// 3. Use it on the button
-
+  const brochureUrl = useBrochureUrl();
 
   return (
     <header className="bg-white sticky top-0 z-50 border-b border-gray-150 shadow-[0_4px_20px_rgba(0,0,130,0.33)]">
-      <nav className="max-w-7xl mx-auto ">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo and Brand */}
           <Link href="/" className="flex items-center gap-1 shrink-0">
@@ -43,7 +27,6 @@ useEffect(() => {
               <span className="font-extrabold text-sm md:text-base tracking-wider text-[#0e1d3c] uppercase font-gilroy">
                 Placement Cell
               </span>
-              
             </div>
           </Link>
 
@@ -109,7 +92,10 @@ useEffect(() => {
             </Link>
             <div className="flex flex-col gap-2 pt-4 border-t">
               <a
-                href="/brochure.pdf"
+                href={brochureUrl}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-xl font-semibold transition duration-200 text-center cursor-pointer text-sm"
               >
                 Download Brochure

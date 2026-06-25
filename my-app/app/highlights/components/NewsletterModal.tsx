@@ -24,7 +24,7 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
         onClick={(e) => e.stopPropagation()} // Stop propagation from backdrop close clicks
       >
         {/* Left Side: Large Visual Preview Area */}
-        <div className="relative flex-1 bg-gray-950 flex items-center justify-center p-4 min-h-[300px] md:min-h-[500px]">
+        <div className="relative flex-1 bg-gray-950 flex items-center justify-center p-4 min-h-[220px] md:min-h-[500px]">
           {issue.thumbnailUrl ? (
             <div className="relative w-full h-full aspect-[3/4] md:aspect-auto md:h-[60vh] max-h-[550px] overflow-hidden rounded-lg">
               <Image

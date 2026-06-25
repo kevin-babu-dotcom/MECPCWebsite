@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useBrochureUrl } from '@/lib/useBrochureUrl';
 
 export default function Footer() {
+  const brochureUrl = useBrochureUrl();
   return (
     <footer className="bg-gray-900 z-100 text-white shadow-lg" style={{ boxShadow: '0 -8px 32px rgba(59, 130, 246, 0.2)' }}>
       {/* Placement Cell Header */}
-      <div className="max-w-md mx-auto rounded-lg bg-white my-5 px-4 sm:px-6 lg:px-8 py-5 border-b border-gray-800 ">
+      <div className="max-w-md mx-4 sm:mx-auto rounded-lg bg-white my-5 px-4 sm:px-6 lg:px-8 py-5 border-b border-gray-800 ">
         <div className="flex flex-col md:flex-row items-center gap-6">
           {/* Both Logos on Left */}
           <div className="flex items-center gap-4">
@@ -39,7 +41,7 @@ export default function Footer() {
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 mb-6">
           {/* For Students */}
           <div>
             <h4 className="text-sm font-bold mb-3 text-blue-400 uppercase">For Students</h4>
@@ -77,7 +79,13 @@ export default function Footer() {
             <h4 className="text-sm font-bold mb-3 text-blue-400 uppercase">Resources</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="/brochure.pdf" className="text-gray-300 hover:text-blue-400 transition">
+                <a
+                  href={brochureUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-blue-400 transition"
+                >
                   Brochure
                 </a>
               </li>

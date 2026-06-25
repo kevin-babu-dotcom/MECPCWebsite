@@ -19,8 +19,8 @@ export const TabNavigation: React.FC<TabNavigationProps> = ({
   onChange,
 }) => {
   return (
-    <div className="flex justify-center py-10 mb-10 relative z-10">
-      <div className="bg-gray-100 p-1.5 rounded-2xl flex border border-gray-200 overflow-x-auto max-w-full shadow-inner">
+    <div className="flex justify-center py-10 mb-10 relative z-10 px-4">
+      <div className="bg-gray-100 p-1.5 rounded-2xl flex border border-gray-200 overflow-x-auto max-w-full shadow-inner scrollbar-none">
         {options.map((tab) => {
           const Icon = tab.icon;
           const active = activeTabId === tab.id;
