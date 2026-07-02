@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { 
   Building2, 
   Search, 
@@ -11,9 +10,7 @@ import {
   Activity, 
   Settings, 
   ExternalLink,
-  ChevronRight,
-  Loader2,
-  Mail
+  Loader2
 } from 'lucide-react';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
@@ -208,7 +205,7 @@ export default function Recruiters() {
                 Our Reach
               </h2>
               <p className="text-lg text-slate-500 mt-2">
-                We take pride in our students' global footprint, as they continue to secure and excel in leadership roles within the world's most distinguished organizations. 
+                We take pride in our students&apos; global footprint, as they continue to secure and excel in leadership roles within the world&apos;s most distinguished organizations.
               </p>
             </div>
 

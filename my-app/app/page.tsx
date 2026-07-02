@@ -7,7 +7,6 @@ import { BGPattern } from './components/BGPattern';
 import ScrollingLogos from './components/ScrollingLogos';
 import { TestimonialsColumn } from './components/TestimonialsColumn';
 import Footer from './components/Footer';
-import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { useBrochureUrl } from '@/lib/useBrochureUrl';
 
 
@@ -61,7 +60,7 @@ export default function Home() {
 
               {/* Subheading */}
               <p className="text-gray-650 text-sm md:text-lg max-w-3xl mx-auto mb-16 leading-relaxed font-google-sans">
-                Guided by the institution's vision of academic excellence and its commitment to innovation, the Placement Cell facilitates meaningful industry engagement and career opportunities.
+                Guided by the institution&apos;s vision of academic excellence and its commitment to innovation, the Placement Cell facilitates meaningful industry engagement and career opportunities.
               </p>
 
               {/* CTA Buttons */}

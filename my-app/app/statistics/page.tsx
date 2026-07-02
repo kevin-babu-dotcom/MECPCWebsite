@@ -111,9 +111,9 @@ export default function Statistics() {
         setAvailableYears(yearsList);
         
         if (yearsList.length > 0) {
-          if (!yearsList.includes(selectedYear)) {
-            setSelectedYear(yearsList[0]);
-          }
+          setSelectedYear((currentSelectedYear) =>
+            yearsList.includes(currentSelectedYear) ? currentSelectedYear : yearsList[0]
+          );
         }
       })
       .catch((err) => {
@@ -127,8 +127,6 @@ export default function Statistics() {
 
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
-    setError(null);
 
     const fetchDetailedFunc = activeTab === 'placements' ? fetchDetailedPlacements : fetchDetailedInternships;
 
@@ -171,6 +169,8 @@ export default function Statistics() {
   }, [filteredStats]);
 
   const toggleTab = () => {
+    setLoading(true);
+    setError(null);
     setActiveTab((prev) => (prev === 'placements' ? 'internships' : 'placements'));
   };
 
@@ -211,7 +211,11 @@ export default function Statistics() {
               <div className="relative inline-flex items-center bg-blue-950/40 border border-white/20 hover:border-white/30 rounded-2xl shadow-inner transition duration-200 cursor-pointer">
                 <select
                   value={selectedYear}
-                  onChange={(e) => setSelectedYear(Number(e.target.value))}
+                  onChange={(e) => {
+                    setLoading(true);
+                    setError(null);
+                    setSelectedYear(Number(e.target.value));
+                  }}
                   className="appearance-none bg-transparent text-white font-black text-3xl md:text-4xl pl-8 pr-14 py-2.5 focus:outline-none cursor-pointer text-center font-sans tracking-tight"
                 >
                   {yearsToRender.map((yr) => (

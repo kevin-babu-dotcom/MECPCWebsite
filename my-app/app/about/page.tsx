@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import { BGPattern } from '@/app/components/BGPattern';
-import { Mail, Search, Award, Shield, User, GraduationCap, Users, X } from 'lucide-react';
-import Image from 'next/image'; // Added for optimized images
+import { Mail, Search, Award, Shield, User, Users, X } from 'lucide-react';
+import Image from 'next/image';
 
 interface TeamMember {
   name: string;
@@ -243,14 +243,12 @@ export default function About() {
   ];
 
   // Search Logic
-  const filteredStudents = useMemo(() => {
-    return studentMembers.filter((student) => {
-      return (
-        student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        student.role.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    });
-  }, [searchQuery]);
+  const filteredStudents = studentMembers.filter((student) => {
+    return (
+      student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      student.role.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  });
 
   return (
     <>
@@ -315,7 +313,7 @@ export default function About() {
                   </div>
                 </div>
                 <p className="text-gray-650 text-xs italic leading-relaxed bg-blue-50/30 p-4 rounded-2xl border border-blue-100/30">
-                  "{principal.message}"
+                  &ldquo;{principal.message}&rdquo;
                 </p>
               </div>
               <div className="pt-6 border-t border-gray-100 mt-6 flex items-center justify-between text-xs">
@@ -350,7 +348,7 @@ export default function About() {
                   </div>
                 </div>
                 <p className="text-gray-650 text-xs italic leading-relaxed bg-blue-50/30 p-4 rounded-2xl border border-blue-100/30">
-                  "{tpo.message}"
+                  &ldquo;{tpo.message}&rdquo;
                 </p>
               </div>
               <div className="pt-6 border-t border-gray-100 mt-6 flex flex-wrap gap-4 items-center justify-between text-xs">
