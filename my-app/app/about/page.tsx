@@ -52,7 +52,7 @@ export default function About() {
       role: 'Placement Cell Chairperson',
       department: 'B.Tech',
       email: 'krishnaprasads@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/krishnaprasad787',
       initials: 'KS',
       gradient: 'from-teal-500 to-emerald-600',
       image: '/profilepics/krishnaprasad.jpeg'
@@ -62,7 +62,7 @@ export default function About() {
       role: 'Placement Cell Vice Chairperson',
       department: 'B.Tech',
       email: 'sanganidhisanthosh@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/sanganidhi',
       initials: 'SS',
       gradient: 'from-rose-500 to-orange-500',
       image: '/profilepics/sanganidhisanthosh.jpeg'
@@ -72,7 +72,7 @@ export default function About() {
       role: 'Placement Cell Financial Coordinator',
       department: 'B.Tech',
       email: 'ronebenezerabraham@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/ron-ebenezer-abraham',
       initials: 'RA',
       gradient: 'from-violet-500 to-fuchsia-600',
       image: '/profilepics/ronebenezerabraham.jpeg'
@@ -82,7 +82,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'abhinavps@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/abhinav-p-s-059179284',
       initials: 'AP',
       gradient: 'from-cyan-500 to-blue-600',
       image: '/profilepics/abhinavps.jpeg' // e.g., '/images/team/abhinav.jpg'
@@ -92,7 +92,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'adilsaquif@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/saqiii',
       initials: 'AS',
       gradient: 'from-emerald-500 to-teal-600',
       image: '/profilepics/adil.jpeg' 
@@ -102,7 +102,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'alfredbiju@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/alfredbijum',
       initials: 'AB',
       gradient: 'from-blue-500 to-indigo-600',
       image: '/profilepics/alfredbiju.jpeg'
@@ -112,7 +112,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'devikass@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/devika-s-s-04892b291',
       initials: 'DS',
       gradient: 'from-rose-500 to-pink-600',
       image: '/profilepics/devikass.jpeg'
@@ -122,7 +122,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'diyabinesh@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/diya-binesh-b55b75292',
       initials: 'DB',
       gradient: 'from-violet-500 to-purple-600',
       image: '/profilepics/diyabinesh.png'
@@ -132,17 +132,17 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'diyamartin@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/diya-martin-0552a43b4',
       initials: 'DM',
       gradient: 'from-amber-500 to-orange-600',
       image: '/profilepics/diyamartin.jpg'
     },
     {
       name: 'Kevin Babu',
-      role: 'Supreme Leader of Placement Cell',
+      role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'kevinbabu@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/kevin-babu-960742172',
       initials: 'KB',
       gradient: 'from-slate-600 to-slate-800',
       image: '/profilepics/kevinbabu1.jpeg'
@@ -153,7 +153,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'midhunu@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/midhun-u-a00488283',
       initials: 'MU',
       gradient: 'from-blue-600 to-cyan-600',
       image: '/profilepics/midhunu.jpeg'
@@ -163,7 +163,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'muhammedaadilaafilb@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/muhammedaadilaafilb',
       initials: 'AA',
       gradient: 'from-purple-500 to-indigo-600',
       image: '/profilepics/aadilaafilb.jpeg'
@@ -173,7 +173,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'neelajajoshi@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/neelaja-joshi-b14403319',
       initials: 'NJ',
       gradient: 'from-amber-500 to-yellow-600',
       image: '/profilepics/neelaja.jpeg'
@@ -183,7 +183,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'neerajasunithanair@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/neeraja-sunitha-nair-855896292',
       initials: 'NN',
       gradient: 'from-pink-500 to-rose-600',
       image: '/profilepics/neeraja.jpeg'
@@ -193,7 +193,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'niyasalika@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/niyas-ali-a45a64292  ',
       initials: 'NA',
       gradient: 'from-sky-500 to-blue-600',
       image: '/profilepics/niyasalika.jpg'
@@ -203,7 +203,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'pranavnarayananm@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/pranav-narayanan-m-3315a22bb',
       initials: 'PN',
       gradient: 'from-emerald-600 to-green-700',
       image: '/profilepics/pranavnarayananm.jpg'
@@ -214,7 +214,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'sahvac@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/sahva-c',
       initials: 'SC',
       gradient: 'from-blue-600 to-violet-600',
       image: '/profilepics/sahvac.jpeg'
@@ -225,7 +225,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'shonamarialegy@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/shona-legy',
       initials: 'SM',
       gradient: 'from-cyan-600 to-teal-600',
       image: '/profilepics/shonamarialegy.jpeg'
@@ -235,7 +235,7 @@ export default function About() {
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'thomastharakan@mec.ac.in',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/thomas-tharakan-311b47292',
       initials: 'TT',
       gradient: 'from-indigo-500 to-purple-500',
       image: '/profilepics/thomastharakan.jpeg'

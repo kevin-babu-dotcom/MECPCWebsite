@@ -34,8 +34,10 @@ const StatRow = ({ item }: { item: PlacementStatItem }) => {
   const company = item.company;
   const logoSrc = company.logo;
 
+  const rowTotal = (item.cse || 0) + (item.ece || 0) + (item.ebe || 0) + (item.eee || 0) + (item.me || 0);
+
   const companyContent = (
-    <div className="col-span-5 md:col-span-6 flex items-center gap-6 py-3.5 text-left justify-start group border-r border-gray-100 h-full pr-4">
+    <div className="col-span-4 md:col-span-5 flex items-center gap-6 py-3.5 text-left justify-start group border-r border-gray-100 h-full pr-4">
       {/* Rectangular Logo Container for Corporate Logotypes */}
       <div className="w-24 h-8 bg-white flex items-center justify-center shrink-0 overflow-hidden relative p-1 group-hover:scale-105 transition-transform duration-300">
         {logoSrc && !imageError ? (
@@ -63,11 +65,11 @@ const StatRow = ({ item }: { item: PlacementStatItem }) => {
   return (
     <div className="bg-white rounded-2xl border border-gray-150 shadow-[0_2px_8px_rgba(14,29,60,0.02)] hover:shadow-[0_12px_24px_rgba(14,29,60,0.05)] hover:border-blue-200 transition-all duration-300 grid grid-cols-12 items-stretch min-h-[64px] overflow-hidden pl-6 md:pl-8 pr-6 md:pr-8">
       {company.website ? (
-        <a href={company.website} target="_blank" rel="noopener noreferrer" className="col-span-5 md:col-span-6 flex items-stretch">
+        <a href={company.website} target="_blank" rel="noopener noreferrer" className="col-span-4 md:col-span-5 flex items-stretch">
           {companyContent}
         </a>
       ) : (
-        <div className="col-span-5 md:col-span-6 flex items-stretch">
+        <div className="col-span-4 md:col-span-5 flex items-stretch">
           {companyContent}
         </div>
       )}
@@ -84,8 +86,11 @@ const StatRow = ({ item }: { item: PlacementStatItem }) => {
       <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
         {item.eee || 0}
       </div>
-      <div className="col-span-3 md:col-span-2 flex items-center justify-center py-3.5 font-semibold text-slate-700 text-sm md:text-base">
+      <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
         {item.me || 0}
+      </div>
+      <div className="col-span-3 md:col-span-2 flex items-center justify-center py-3.5 font-bold text-slate-800 text-sm md:text-base">
+        {rowTotal}
       </div>
     </div>
   );
@@ -296,12 +301,13 @@ export default function Statistics() {
                   
                   {/* Table Header Bar - Flat Corporate Style */}
                   <div className="bg-[#0e1d3c] text-white rounded-2xl grid grid-cols-12 items-stretch font-bold text-xs uppercase tracking-wider select-none overflow-hidden pl-6 md:pl-8 pr-6 md:pr-8 min-h-[52px]">
-                    <div className="col-span-5 md:col-span-6 flex items-center text-left text-blue-200 border-r border-white/10 py-3">Company Name</div>
+                    <div className="col-span-4 md:col-span-5 flex items-center text-left text-blue-200 border-r border-white/10 py-3">Company Name</div>
                     <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">CSE</div>
                     <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">ECE</div>
                     <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">EBE</div>
                     <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">EEE</div>
-                    <div className="col-span-3 md:col-span-2 flex items-center justify-center text-blue-200 py-3">ME</div>
+                    <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">ME</div>
+                    <div className="col-span-3 md:col-span-2 flex items-center justify-center text-blue-200 py-3">TOTAL</div>
                   </div>
 
                   {/* Data Stream Rows */}
@@ -313,7 +319,7 @@ export default function Statistics() {
 
                       {/* Summary Aggregations Total Row */}
                       <div className="bg-blue-50/40 rounded-2xl border border-blue-100 grid grid-cols-12 items-stretch min-h-[64px] overflow-hidden pl-6 md:pl-8 pr-6 md:pr-8 mt-6">
-                        <div className="col-span-5 md:col-span-6 flex items-center py-3.5 text-left justify-start border-r border-blue-100 h-full pr-4">
+                        <div className="col-span-4 md:col-span-5 flex items-center py-3.5 text-left justify-start border-r border-blue-100 h-full pr-4">
                           <span className="font-black text-blue-900 text-sm tracking-wide uppercase">
                             Total Metrics Summary
                           </span>
@@ -331,8 +337,11 @@ export default function Statistics() {
                         <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
                           {totals.eee}
                         </div>
-                        <div className="col-span-3 md:col-span-2 flex items-center justify-center py-3.5 font-black text-blue-900 text-sm md:text-base">
+                        <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
                           {totals.me}
+                        </div>
+                        <div className="col-span-3 md:col-span-2 flex items-center justify-center py-3.5 font-black text-blue-900 text-sm md:text-base">
+                          {totals.cse + totals.ece + totals.ebe + totals.eee + totals.me}
                         </div>
                       </div>
                     </div>
