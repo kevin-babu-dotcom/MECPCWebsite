@@ -1,5 +1,5 @@
 services:
-  db:
+  pc-db:
     image: postgres:16-alpine
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -13,12 +13,12 @@ services:
       timeout: 5s
       retries: 5
 
-  backend:
+  pc-backend:
     build: ./backend
     ports:
       - "8000:8000"
     depends_on:
-      db:
+      pc-db:
         condition: service_healthy
     environment:
       SECRET_KEY: ${SECRET_KEY}
@@ -30,7 +30,7 @@ services:
       - media_files:/app/media
       - static_files:/app/staticfiles
 
-  frontend:
+  pc-frontend:
     build:
       context: ./my-app
       args:
@@ -38,7 +38,7 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - backend
+      - pc-backend
 
 volumes:
   postgres_data:
