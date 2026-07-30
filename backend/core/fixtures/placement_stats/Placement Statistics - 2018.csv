@@ -1,0 +1,108 @@
+SL No.,Company,CSE,ECE,EEE,EBE,Total
+1,Ababil Healthcare,0,0,0,0,0
+2,Accolite (Bounteous),1,0,0,0,1
+3,Adobe,0,0,0,0,0
+4,Allgo Embedded Systems,1,2,0,0,3
+5,Aloka Trivitron Medical Technologies (Trivitron Healthcare),0,0,0,0,0
+6,Amigo Medical Systems,0,0,0,0,0
+7,ANSYS,0,2,0,0,2
+8,Attivo Networks (SentinelOne),0,0,0,0,0
+9,Bosch,6,11,5,0,22
+10,BRIDGEi2i Analytics Solutions (Accenture),3,1,2,1,7
+11,Broadcom,2,1,0,0,3
+12,Cadence Design Systems,0,0,0,0,0
+13,Capgemini,0,0,0,2,2
+14,CareStack,2,0,0,1,3
+15,ClaySys,1,0,0,0,1
+16,Codemancers,1,0,0,0,1
+17,CodeNation,0,0,0,0,0
+18,Commvault,2,0,0,0,2
+19,Coviam Technologies,0,0,0,0,0
+20,Everlife CPC Diagnostics,0,0,0,7,7
+21,Cybage Software,10,0,0,0,10
+22,Cypress Semiconductor (Infineon Technologies),1,1,0,0,2
+23,Cyrix Healthcare,0,0,0,2,2
+24,D. E. Shaw & Co.,0,0,0,0,0
+25,Deloitte,10,5,3,0,18
+26,Deloitte (Internship PPO),0,1,0,0,1
+27,Deloitte (PPO),1,1,0,0,2
+28,Dexlock,2,0,0,0,2
+29,Directi,0,0,0,0,0
+31,Elexes Medical Consulting,0,0,0,0,0
+32,Envestnet,1,2,0,0,3
+33,Ericsson,5,1,0,0,6
+34,Ernst & Young,2,1,0,2,5
+35,Experion Technologies,1,1,0,1,3
+36,Factset,5,2,0,0,7
+37,Fingent,0,0,0,0,0
+38,Flytxt,3,3,0,0,6
+40,Gadgeon Smart Systems,3,0,0,0,3
+41,GE Healthcare,0,0,1,0,1
+42,GES Infotek (Kimball Electronics),0,5,3,0,8
+43,HARMAN International,0,0,0,0,0
+44,Health Vectors,0,0,0,0,0
+46,HSBC,1,0,0,0,1
+47,Ignitarium Technology Solutions,0,0,0,0,0
+48,Interview Air,0,0,0,0,0
+49,Ittiam Systems,0,1,0,0,1
+50,IVTL Infoview Technologies,1,0,0,0,1
+51,Kalkitech,1,1,1,0,3
+52,L&T Technology Services,0,20,0,0,20
+53,Lam Research,0,0,0,0,0
+54,LatentView Analytics,1,0,0,0,1
+55,Lokyata,0,0,0,6,6
+56,LTIMindtree,1,0,0,0,1
+57,MakeMyTrip,0,0,0,0,0
+58,MediaTek,0,0,0,0,0
+59,Metadata Technologies,0,0,0,0,0
+60,Microsoft,0,1,0,0,1
+61,Mistral Solutions,0,0,0,0,0
+62,Nissan Digital,0,0,0,0,0
+63,Nokia,0,0,0,0,0
+64,Oath,0,0,0,0,0
+65,Open Silicon (Alphawave Semi),0,0,0,0,0
+66,Oracle,2,0,0,0,2
+67,PerfectFit Systems,1,1,0,0,2
+68,Poornam Info vision,0,0,0,0,0
+69,PricewaterhouseCoopers,0,0,0,0,0
+70,ProcSys,0,0,0,0,0
+71,Pucho Technology,1,0,0,0,1
+72,Quest Software,1,1,0,0,2
+73,RapidValue,4,4,4,0,12
+74,Sapaad,0,0,0,2,2
+75,Sigtech Wireless,0,0,0,0,0
+76,Skanray Technologies,0,0,0,4,4
+77,Spectral Insight (Nfernece),1,0,0,0,1
+78,SpeedVista (PPO),1,0,0,0,1
+79,Speridian Technologies,0,0,0,0,0
+80,SunTec Business Solutions,0,0,0,0,0
+81,Suyati (Milestone Technologies),0,0,0,0,0
+82,Synopsys,0,0,0,0,0
+83,TATA Consultancy Services,13,9,5,0,27
+84,Tata Elxsi,5,13,0,0,18
+85,TBS,0,0,0,1,1
+86,Teach For India,0,0,0,0,0
+87,Mahindra Satyam,0,1,1,0,2
+88,Technicolor,6,0,0,0,6
+89,Teradata,5,0,0,0,5
+90,Terawe,1,0,0,0,1
+91,Terrific Minds,0,0,0,0,0
+92,Tessolve,0,0,0,0,0
+93,Think and Learn (BYJU'S),1,6,7,3,17
+94,Thoughtworks,3,0,0,0,3
+95,Tismo Technology Solutions,1,0,1,0,2
+96,Transasia Bio-Medicals,0,0,0,2,2
+97,Travancore Analytics,0,2,3,0,5
+98,Triassic Solutions,1,2,0,0,3
+99,Rappit,0,0,0,0,0
+100,VMware (Broadcom),0,0,0,0,0
+101,Vonnue,0,0,0,0,0
+102,VVDN Technologies,0,3,0,0,3
+103,Wafer Space,0,0,0,0,0
+104,WeavedIn (Paytm),2,0,0,0,2
+105,Wipro,13,9,4,1,27
+106,Wipro VLSI,0,0,0,0,0
+107,WiSilica,2,4,0,0,6
+108,Yatnam Technologies,0,0,0,0,0
+109,Zoho,2,0,0,0,2
+,Total Offers,134,118,40,35,327

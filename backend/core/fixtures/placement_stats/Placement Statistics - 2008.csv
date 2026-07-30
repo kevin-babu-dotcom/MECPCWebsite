@@ -1,0 +1,40 @@
+SL No.,Company,CSE,ECE,EBE,Total
+1,Analog Devices,0,1,0,1
+2,Citi Bank,1,0,0,1
+3,Infovista,1,0,0,1
+4,Microsoft,1,0,0,1
+5,ProcSys,1,0,0,1
+6,QUEST GLOBAL,1,0,0,1
+7,SCM Microsystems,0,1,0,1
+8,Siemens,1,0,0,1
+9,Smart Crowds,1,0,0,1
+10,Syntel (Atos),1,0,0,1
+11,ANSYS,0,1,1,2
+12,Cordys (OpenText),2,0,0,2
+13,Huawei Technologies,2,0,0,2
+14,NetLogic Microsystems,0,2,0,2
+15,Robhatah Robotics Solutions,1,1,0,2
+16,Time,1,1,0,2
+17,Aditi,1,2,0,3
+18,Alcatel-Lucent,3,0,0,3
+19,Cypress Semiconductor (Infineon Technologies),0,3,0,3
+20,THE BANK OF NEW YORK MELLON,0,1,2,3
+21,Intel,0,2,1,3
+22,NeST Technologies,1,2,0,3
+23,SUBEX,1,3,0,4
+24,Yahoo,4,0,0,4
+25,i-Flex solutions (Oracle Finanacial Services),6,0,0,6
+26,Mahindra Satyam,3,2,1,6
+27,HCL Technologies,5,1,1,7
+28,IBS Software,4,2,2,8
+29,Tata Elxsi,5,4,0,9
+30,Bosch,0,10,0,10
+31,Deloitte,3,7,0,10
+32,L&T Technology Services,0,6,6,12
+33,Sasken Technologies,2,11,0,13
+34,Accenture,12,10,3,25
+35,Infosys,11,10,5,26
+36,Cognizant,14,16,6,36
+37,LTIMindtree,33,23,3,59
+38,Wipro,48,48,15,111
+,Total Offers,170,170,46,386

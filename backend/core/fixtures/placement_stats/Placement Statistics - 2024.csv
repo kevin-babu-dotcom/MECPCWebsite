@@ -1,0 +1,70 @@
+ ,Company,Total,CSE,ECE,EEE,EBE,ME
+1,Abbott,1,0,0,0,1,0
+2,Accenture,1,1,0,0,0,0
+3,Amadeus,1,1,0,0,0,0
+4,ANSYS,1,1,0,0,0,0
+5,CodeHall Technology,1,1,0,0,0,0
+6,Commvault,1,1,0,0,0,0
+7,Electrifex Technologies,1,0,1,0,0,0
+8,Ignitarium Technology Solutions,1,0,1,0,0,0
+9,iLearningEngines,1,1,0,0,0,0
+10,Infenox Technologies,1,1,0,0,0,0
+11,Inflection,1,1,0,0,0,0
+12,Lektik,1,-,-,-,-,-
+13,Litmus7 Systems Consulting,1,0,1,0,0,0
+14,Mavenir,1,1,0,0,0,0
+15,Mozilor Technologies,1,1,0,0,0,0
+16,Mygate (Vivish Technologies),1,0,1,0,0,0
+17,Rently Software,1,1,0,0,0,0
+18,Simplogics,1,0,1,0,0,0
+19,Sobha Constructions,1,0,0,0,0,1
+20,Synopsys,1,0,1,0,0,0
+21,UVJ Technologies,1,1,0,0,0,0
+22,Vehant Technologies,1,1,0,0,0,0
+23,Zomato ,1,0,1,0,0,0
+24,Cavli Wireless,2,0,1,1,0,0
+25,Cognizant,2,1,0,1,0,0
+26,D. E. Shaw & Co.,2,2,0,0,0,0
+27,KeyValue Software Systems,2,0,1,0,1,0
+28,KnowBe4,2,2,0,0,0,0
+29,TNEI,2,1,0,1,0,0
+30,Abilytics,3,3,0,0,0,0
+31,Actiotech,3,3,0,0,0,0
+32,Anora Labs,3,1,1,1,0,0
+33,Experion Technologies,3,3,0,0,0,0
+34,Impelsys,3,2,1,0,0,0
+35,Indus Towers,3,0,0,3,0,0
+36,Probeplus Innovative Solutions,3,1,0,1,1,0
+37,TATA Consultancy Services,3,0,3,0,0,0
+38,Turbolab Technologies,3,1,2,0,0,0
+39,Verteil Technologies,3,3,0,0,0,0
+40,Dräger,4,1,2,0,0,1
+41,Elegant Marine Services,4,0,0,0,0,4
+42,Kalkitech,4,2,0,2,0,0
+43,Linx AS,4,0,1,2,1,0
+44,PerfAgents,4,3,1,0,0,0
+45,Rappit,4,4,0,0,0,0
+46,Wizr.ai,4,0,3,1,0,0
+47,Broadcom,5,2,2,1,0,0
+48,CareStack,5,5,0,0,0,0
+49,ThoughtMinds,5,5,0,0,0,0
+50,Gemba Concepts,6,0,0,0,0,6
+51,Medzell,6,0,0,0,6,0
+52,redBus (MakeMyTrip),6,6,0,0,0,0
+53,Zifo RnD Solutions,6,0,0,0,6,0
+54,Mu Sigma,7,1,5,0,0,1
+55,SFO Technologies (NeST),7,0,6,0,0,1
+56,Academor,9,1,6,2,0,0
+57,Deloitte,9,9,0,0,0,0
+58,IBM,9,7,2,0,0,0
+59,HARMAN International,10,8,2,0,0,0
+60,Philips,10,0,0,0,10,0
+61,UST Global,10,10,0,0,0,0
+62,VVDN Technologies,10,0,9,1,0,0
+63,Terawe,11,7,4,0,0,0
+64,Tata Elxsi,12,4,5,3,0,0
+65,Air India,16,16,0,0,0,0
+66,QBurst,16,7,6,3,0,0
+67,IBS Software,17,8,9,0,0,0
+68,[24]7.ai,41,3,12,8,9,9
+,Total Offers,324,144,90,32,35,23

@@ -1,0 +1,75 @@
+SL No.,Company ,CSE,ECE,EEE,EBE,Total
+1,Ittiam Systems,0,0,0,0,0
+2,CoreEL Technologies,0,1,0,0,1
+3,DeltaX,0,1,0,0,1
+4,Diagnal Technologies,1,0,0,0,1
+5,Guidehouse,0,1,0,0,1
+6,Hyperface,1,0,0,0,1
+7,Innerve Power Solutions,0,1,0,0,1
+8,Is Going Online,0,0,1,0,1
+9,Mitsogo,0,0,1,0,1
+10,Techvantage,0,1,0,0,1
+11,Unisys,1,0,0,0,1
+12,Vehant Technologies,1,0,0,0,1
+13,ANSYS,2,0,0,0,2
+14,Baton Systems,1,1,0,0,2
+15,Digital Core Technologies,0,2,0,0,2
+16,Havells,0,2,0,0,2
+17,IBS Software,1,1,0,0,2
+18,Ignitarium Technology Solutions,0,2,0,0,2
+19,Inflection,2,0,0,0,2
+20,KeyValue Software Systems,2,0,0,0,2
+21,Mantra Softech,0,2,0,0,2
+22,Prevalent AI,2,0,0,0,2
+23,Rappit,2,0,0,0,2
+24,Synopsys,0,2,0,0,2
+25,TNEI,0,0,2,0,2
+26,Vayavya Labs,0,0,2,0,2
+27,Verteil Technologies,2,0,0,0,2
+28,VoxxUp (Aptlylabs),1,0,0,1,2
+29,WiSilica,0,2,0,0,2
+30,Zifo RnD Solutions,0,0,0,2,2
+31,Actiotech,3,0,0,0,3
+32,Amadeus,3,0,0,0,3
+33,Compile (McKesson Compile),3,0,0,0,3
+34,InterLand,3,0,0,0,3
+35,Probeplus Innovative Solutions,0,1,1,1,3
+36,ProcSys,0,3,0,0,3
+37,Sapaad,0,2,1,0,3
+38,Terrific Minds,0,1,1,1,3
+39,White Rabbit Group,2,1,0,0,3
+40,Workz,1,2,0,0,3
+41,Yahoo ,2,1,0,0,3
+42,Cadence Design Systems,0,4,0,0,4
+43,Factweavers,2,2,0,0,4
+44,HeadSpin,1,1,2,0,4
+45,Kalkitech,1,2,1,0,4
+46,Kantar,1,2,0,1,4
+47,Mewurk Technologies,2,2,0,0,4
+48,Mu Sigma,0,0,1,3,4
+49,NeoITO Technologies,0,1,2,1,4
+50,SOTI,3,1,0,0,4
+51,Terawe,2,0,1,1,4
+52,Embitel,0,1,4,0,5
+53,Mozilor Technologies,2,1,1,1,5
+54,Oracle,3,1,1,0,5
+55,Qualitest,1,3,1,0,5
+56,Ather Energy,5,1,0,0,6
+57,Captain Fresh (Infifresh),5,0,1,0,6
+58,QBurst,0,4,1,1,6
+59,redBus (Makemytrip),6,0,0,0,6
+60,Capillary Technologies (Internship),7,0,0,0,7
+61,Gadgeon Smart Systems,2,3,2,0,7
+62,Agappe Diagnostics,0,0,0,8,8
+63,Incture Technologies,4,2,1,1,8
+64,Skellam AI,6,2,0,0,8
+65,Thoughtworks,7,1,0,0,8
+66,IBM,9,0,1,0,10
+67,Harman International,5,5,1,0,11
+68,Deloitte,5,7,0,0,12
+69,TATA Consultancy Services,4,5,1,3,13
+70,Tata Elxsi,1,6,4,4,15
+71,Ernst & Young,7,6,2,1,16
+72,Experion Technologies,5,9,1,3,18
+73,Cognizant,5,8,6,7,26
+,Total Offers,137,110,44,40,331
