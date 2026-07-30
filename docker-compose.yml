@@ -24,7 +24,8 @@ services:
       DEBUG: ${DEBUG:-False}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-pc.mec.ac.in,pc-backend.mec.ac.in}
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@pc-db:5432/mecpc
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://pc.mec.ac.in}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://pc.mec.ac.in,https://pc-backend.mec.ac.in}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-https://pc.mec.ac.in,https://pc-backend.mec.ac.in}
       VIRTUAL_HOST: pc-backend.mec.ac.in
       VIRTUAL_PORT: 8000
     volumes:
