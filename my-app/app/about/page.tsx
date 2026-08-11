@@ -135,7 +135,7 @@ export default function About() {
       linkedin: 'https://www.linkedin.com/in/diya-martin-0552a43b4',
       initials: 'DM',
       gradient: 'from-amber-500 to-orange-600',
-      image: '/profilepics/diyamartin.jpg'
+      image: '/profilepics/diyamartin.jpeg'
     },
     {
       name: 'Kevin Babu',
@@ -159,7 +159,7 @@ export default function About() {
       image: '/profilepics/midhunu.jpeg'
     },
     {
-      name: 'Aadil B',
+      name: 'Aadil Aafil',
       role: 'Placement Cell Coordinator',
       department: 'B.Tech',
       email: 'muhammedaadilaafilb@mec.ac.in',
@@ -206,7 +206,7 @@ export default function About() {
       linkedin: 'https://www.linkedin.com/in/pranav-narayanan-m-3315a22bb',
       initials: 'PN',
       gradient: 'from-emerald-600 to-green-700',
-      image: '/profilepics/pranavnarayananm.jpg'
+      image: '/profilepics/pranavnarayananm.jpeg'
     },
     
     {
