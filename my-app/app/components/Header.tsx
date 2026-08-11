@@ -10,21 +10,21 @@ export default function Header() {
   const brochureUrl = useBrochureUrl();
 
   return (
-    <header className="bg-white sticky top-0 z-50 border-b border-gray-150 shadow-[0_4px_20px_rgba(0,0,130,0.33)]">
+    <header className="bg-white sticky top-0 z-50 border-b border-gray-150 shadow-[0_4px_20px_rgba(70,70,255,0.43)]">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo and Brand */}
           <Link href="/" className="flex items-center gap-1 shrink-0">
             <Image
-              src="/logos/Asset_2.svg"
+              src="/logos/Asset_2.png"
               alt="Placement Cell Logo"
-              width={50}
-              height={50}
-              className="w-auto h-14 md:h-14"
+              width={38}
+              height={38}
+              className="w-auto h-11 md:h-12"
               priority
             />
             <div className="flex flex-col select-none leading-tight">
-              <span className="font-extrabold text-sm md:text-base tracking-wider text-[#0e1d3c] uppercase font-gilroy">
+              <span className="font-black text-sm md:text-base tracking-wider text-[#0e1d3c] uppercase">
                 Placement Cell
               </span>
             </div>

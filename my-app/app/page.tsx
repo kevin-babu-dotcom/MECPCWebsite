@@ -99,7 +99,7 @@ export default function Home() {
               </div>
               <div className="flex flex-col gap-4 lg:gap-14 max-w-4xl mx-auto">
                 {/* Vision */}
-                <div className="rounded-3xl  border-2 border-blue-900 bg-white/90 backdrop-blur-sm  overflow-hidden">
+                <div className="rounded-3xl  border border-blue-900 bg-white/90 backdrop-blur-sm  overflow-hidden">
                   <div className=" bg-[#0e1d3c] text-white px-6 py-4">
                     <h2 className="text-xl font-bold tracking-[0.2em] uppercase">Our Vision</h2>
                   </div>

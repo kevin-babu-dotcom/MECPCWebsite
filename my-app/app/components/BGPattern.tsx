@@ -91,14 +91,14 @@ const BGPattern = ({
 			/>
 			
 			{/* Blue Radial Shadow/Hue Overlay - Follows Mouse */}
-			{showGlow && (
+			{/* {showGlow && (
 				<div
 					className="pointer-events-none fixed inset-0 z-0 size-full"
 					style={{
 						background: `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(25, 95, 255, 0.25) 0%, rgba(25, 95, 255, 0.05) 16%, transparent 70%)`,
 					}}
 				/>
-			)}
+			)} */}
 		</>
 	);
 };
