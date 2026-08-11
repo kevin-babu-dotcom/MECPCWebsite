@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 // --- Brandfetch Recruiter Data (5 Rows mapped to departments/categories) ---
 const recruiterRows = [
-    // Row 1: CSE
+    // Row 1: CS
     [
         { name: 'Amazon', domain: 'amazon.com' },
         { name: 'Visa', domain: 'visa.com' },
@@ -81,7 +81,7 @@ const recruiterRows = [
         { name: 'Medtronic', domain: 'medtronic.com' },
         { name: 'Agappe Diagnostics', domain: 'agappe.com' },
         { name: 'episource', domain: 'episource.com' },
-        { name: 'BPL Medical Technologies', domain: 'bplmedtech.com' },
+        { name: 'BPL Medical Technologies', domain: 'bplmedicaltechnologies.com' },
         { name: 'Beckman Coulter Diagnostics', domain: 'beckmancoulter.com' },
         { name: 'Healthware', domain: 'healthwareindia.com' },
         { name: 'Leeway Biomedical', domain: 'leewaybiomedical.com' },
@@ -104,7 +104,7 @@ const recruiterRows = [
         { name: 'H&R Block', domain: 'hrblock.com' },
         { name: 'Experion Technologies', domain: 'experionglobal.com' },
         { name: 'UST Global', domain: 'ust.com' },
-        { name: 'IBS Software', domain: 'ibssoftware.com' },
+        { name: 'IBS Software', domain: 'ibsplc.com' },
     ]
 ];
 
