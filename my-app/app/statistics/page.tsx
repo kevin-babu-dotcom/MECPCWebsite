@@ -1,368 +1,181 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import Image from 'next/image';
-import Header from '@/app/components/Header';
-import Footer from '@/app/components/Footer';
-import { BGPattern } from '@/app/components/BGPattern';
-import { 
-  fetchPlacementSummary, 
-  fetchInternshipSummary, 
-  fetchDetailedPlacements, 
-  fetchDetailedInternships, 
-  type PlacementStatItem 
-} from '@/app/components/statisticsService';
-import { 
-  Search, 
-  ChevronRight, 
-  ChevronDown, 
-  Loader2, 
-  Building2 
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import Shell from '../components/site/Shell';
+import PhotoBand from '../components/site/PhotoBand';
+import { MONO, SANS } from '../components/site/fonts';
+import { BTN, Label, SectionHead } from '../components/site/ui';
+import { fetchInternshipSummary } from '../components/statisticsService';
+import { useBrochureUrl } from '@/lib/useBrochureUrl';
+import RecordsTable, { RECORD_TABLES, useRecordYears } from './RecordsTable';
 
-const getInitials = (name: string) => {
-  const clean = name.replace(/[^a-zA-Z0-9\s]/g, '').trim();
-  const words = clean.split(/\s+/);
-  if (words.length >= 2 && words[0]?.[0] && words[1]?.[0]) {
-    return (words[0][0] + words[1][0]).toUpperCase();
-  }
-  return clean.substring(0, 2).toUpperCase();
-};
+function useInternshipOffers() {
+  const [offers, setOffers] = useState({ year: 2025, total: 303 });
+  useEffect(() => {
+    let live = true;
+    fetchInternshipSummary()
+      .then((rows) => {
+        const latest = [...rows].sort((a, b) => b.year - a.year)[0];
+        if (live && latest?.total) setOffers({ year: latest.year, total: latest.total });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return offers;
+}
 
-const StatRow = ({ item }: { item: PlacementStatItem }) => {
-  const [imageError, setImageError] = useState(false);
-  const company = item.company;
-  const logoSrc = company.logo;
-
-  const rowTotal = (item.cse || 0) + (item.ece || 0) + (item.ebe || 0) + (item.eee || 0) + (item.me || 0);
-
-  const companyContent = (
-    <div className="col-span-4 md:col-span-5 flex items-center gap-6 py-3.5 text-left justify-start group border-r border-gray-100 h-full pr-4">
-      {/* Rectangular Logo Container for Corporate Logotypes */}
-      <div className="w-24 h-8 bg-white flex items-center justify-center shrink-0 overflow-hidden relative p-1 group-hover:scale-105 transition-transform duration-300">
-        {logoSrc && !imageError ? (
-          <Image
-            src={logoSrc}
-            alt={`${company.name} logo`}
-            fill
-            sizes="120px"
-            className="object-contain"
-            onError={() => setImageError(true)}
-            unoptimized={true}
-          />
-        ) : (
-          <div className="flex items-center justify-center px-3 py-1 bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-700 font-bold text-xs rounded-lg border border-blue-100 select-none">
-            {getInitials(company.name)}
-          </div>
-        )}
-      </div>
-      <span className="font-bold text-slate-800 group-hover:text-blue-600 transition-colors truncate text-sm md:text-base tracking-tight">
-        {company.name}
-      </span>
-    </div>
-  );
-
+// Placement and internship company records, one table each; only one year picker is open at a time.
+function RecordsSection() {
+  const years = useRecordYears();
+  const [openKey, setOpenKey] = useState<string | null>(null);
   return (
-    <div className="bg-white rounded-2xl border border-gray-150 shadow-[0_2px_8px_rgba(14,29,60,0.02)] hover:shadow-[0_12px_24px_rgba(14,29,60,0.05)] hover:border-blue-200 transition-all duration-300 grid grid-cols-12 items-stretch min-h-[64px] overflow-hidden pl-6 md:pl-8 pr-6 md:pr-8">
-      {company.website ? (
-        <a href={company.website} target="_blank" rel="noopener noreferrer" className="col-span-4 md:col-span-5 flex items-stretch">
-          {companyContent}
-        </a>
-      ) : (
-        <div className="col-span-4 md:col-span-5 flex items-stretch">
-          {companyContent}
-        </div>
-      )}
-      
-      <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
-        {item.cse || 0}
+    <section aria-label="Placement cell records" style={{ padding: "48px clamp(20px, 5vw, 80px) 96px" }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "88px" }}>
+        {RECORD_TABLES.map((t) => (
+          <RecordsTable key={t.key} config={t} allYears={years} open={openKey === t.key} onOpenChange={(o) => setOpenKey(o ? t.key : null)} />
+        ))}
       </div>
-      <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
-        {item.ece || 0}
-      </div>
-      <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
-        {item.ebe || 0}
-      </div>
-      <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
-        {item.eee || 0}
-      </div>
-      <div className="col-span-1 flex items-center justify-center border-r border-gray-100 py-3.5 font-semibold text-slate-700 text-sm md:text-base">
-        {item.me || 0}
-      </div>
-      <div className="col-span-3 md:col-span-2 flex items-center justify-center py-3.5 font-bold text-slate-800 text-sm md:text-base">
-        {rowTotal}
-      </div>
-    </div>
+    </section>
   );
-};
+}
 
 export default function Statistics() {
-  const [activeTab, setActiveTab] = useState<'placements' | 'internships'>('placements');
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
-  const [availableYears, setAvailableYears] = useState<number[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [detailedStats, setDetailedStats] = useState<PlacementStatItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    const fetchSummaryFunc = activeTab === 'placements' ? fetchPlacementSummary : fetchInternshipSummary;
-    
-    fetchSummaryFunc()
-      .then((summary) => {
-        if (!isMounted) return;
-        const yearsList = summary.map((r) => r.year).sort((a, b) => b - a);
-        setAvailableYears(yearsList);
-        
-        if (yearsList.length > 0) {
-          setSelectedYear((currentSelectedYear) =>
-            yearsList.includes(currentSelectedYear) ? currentSelectedYear : yearsList[0]
-          );
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching years list:", err);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [activeTab]);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const fetchDetailedFunc = activeTab === 'placements' ? fetchDetailedPlacements : fetchDetailedInternships;
-
-    fetchDetailedFunc(selectedYear)
-      .then((items) => {
-        if (!isMounted) return;
-        setDetailedStats(items);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (!isMounted) return;
-        console.error("Error fetching detailed stats:", err);
-        setError("Failed to load statistics for the selected year.");
-        setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [activeTab, selectedYear]);
-
-  const filteredStats = useMemo(() => {
-    return detailedStats.filter((item) =>
-      item.company.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  }, [detailedStats, searchQuery]);
-
-  const totals = useMemo(() => {
-    return filteredStats.reduce(
-      (acc, item) => {
-        acc.cse += item.cse || 0;
-        acc.ece += item.ece || 0;
-        acc.ebe += item.ebe || 0;
-        acc.eee += item.eee || 0;
-        acc.me += item.me || 0;
-        return acc;
-      },
-      { cse: 0, ece: 0, ebe: 0, eee: 0, me: 0 }
-    );
-  }, [filteredStats]);
-
-  const toggleTab = () => {
-    setLoading(true);
-    setError(null);
-    setActiveTab((prev) => (prev === 'placements' ? 'internships' : 'placements'));
-  };
-
-  const yearsToRender = availableYears.length > 0 ? availableYears : [2026];
-
+  const brochureUrl = useBrochureUrl();
+  const offers = useInternshipOffers();
   return (
-    <>
-      <Header />
-      <main className="relative flex-1 bg-white overflow-hidden pb-24 flex flex-col min-h-screen">
-        {/* Background Pattern anchored to layer bottom */}
-        <BGPattern
-          variant="grid"
-          mask="none"
-          size={48}
-          fill="#b3b8c2"
-          showGlow={true}
-          className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-        />
+    <Shell>
 
-        {/* Hero Section */}
-        <section className="relative pt-20 pb-16 text-center bg-[#0e1d3c] text-white overflow-hidden z-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <span className="text-blue-400 uppercase tracking-[0.25em] text-xs font-bold mb-3 block">
-              Placement Cell Records
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-white [text-shadow:0_2px_4px_rgba(14,29,60,0.04),0_12px_24px_rgba(14,29,60,0.06)]">
-              {activeTab === 'placements' ? 'Placement Statistics' : 'Internship Statistics'}
-            </h1>
-            <p className="text-blue-100 text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-90 mb-8">
-              {activeTab === 'placements' 
-                ? 'A comprehensive record of recruitment achievements at MEC. Explore branch-wise placement numbers, hiring distributions, and company-wise recruit figures across core engineering and IT disciplines.'
-                : 'Track active industry partnerships, student internships, and pre-placement training distributions. Browse branch-specific internship selections and hiring trends across departments.'
-              }
-            </p>
+<PhotoBand id="st" label={<>For recruiting partners</>} title={<>Placement Statistics</>} lede={<>A snapshot of placement outcomes at Govt. Model Engineering College, and why leading organisations return to recruit here every year.</>} />
+<section aria-labelledby="hl" style={{ padding: "88px clamp(20px, 5vw, 80px) 56px" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "44px" }}>
+<SectionHead label={<>Outcomes</>} id="hl" title={<>Placement at a glance</>} />
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "10px" }}>
+<div className="glow" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", minHeight: "190px", padding: "26px", background: "var(--ink)", boxSizing: "border-box" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--tilesub)" }}>Students placed</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<span className="cnt" style={{ fontFamily: SANS, fontSize: "clamp(36px, 3.6vw, 56px)", fontWeight: "400", lineHeight: "0.95", letterSpacing: "-0.05em", color: "var(--bg)" }}>5000+</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--tilesub)" }}>Engineers placed through the cell</span>
+</div>
+</div><div className="glow" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", minHeight: "190px", padding: "26px", background: "var(--mist)", boxSizing: "border-box" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>Recruiting companies</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<span className="cnt" style={{ fontFamily: SANS, fontSize: "clamp(36px, 3.6vw, 56px)", fontWeight: "400", lineHeight: "0.95", letterSpacing: "-0.05em", color: "var(--ink)" }}>200+</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--muted)" }}>Organisations that have hired from MEC</span>
+</div>
+</div><div className="glow" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", minHeight: "190px", padding: "26px", background: "var(--mist)", boxSizing: "border-box" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>Highest package</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<span className="cnt" style={{ fontFamily: SANS, fontSize: "clamp(36px, 3.6vw, 56px)", fontWeight: "400", lineHeight: "0.95", letterSpacing: "-0.05em", color: "var(--ink)" }}>54 LPA</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--muted)" }}>Highest offer to date</span>
+</div>
+</div><div className="glow" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", minHeight: "190px", padding: "26px", background: "var(--mist)", boxSizing: "border-box" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>Average package</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<span className="cnt" style={{ fontFamily: SANS, fontSize: "clamp(36px, 3.6vw, 56px)", fontWeight: "400", lineHeight: "0.95", letterSpacing: "-0.05em", color: "var(--ink)" }}>8 LPA</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--muted)" }}>Average offer</span>
+</div>
+</div>
+<div className="glow" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", minHeight: "190px", padding: "26px", background: "var(--mist)", boxSizing: "border-box" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>{`Internship offers, ${offers.year}`}</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<span className="cnt" style={{ fontFamily: SANS, fontSize: "clamp(36px, 3.6vw, 56px)", fontWeight: "400", lineHeight: "0.95", letterSpacing: "-0.05em", color: "var(--ink)" }}>{offers.total}</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--muted)" }}>{offers.year === 2025 ? "From 73 companies this season" : "Across all five branches this season"}</span>
+</div>
+</div><div className="glow" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", minHeight: "190px", padding: "26px", background: "var(--mist)", boxSizing: "border-box" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>Engineering disciplines</span>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<span className="cnt" style={{ fontFamily: SANS, fontSize: "clamp(36px, 3.6vw, 56px)", fontWeight: "400", lineHeight: "0.95", letterSpacing: "-0.05em", color: "var(--ink)" }}>5</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--muted)" }}>One campus, five talent pools</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="why" style={{ padding: "56px clamp(20px, 5vw, 80px)" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))", gap: "40px 64px", alignItems: "start" }}>
+<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+<SectionHead label={<>Why MEC</>} id="why" title={<>Why recruiters choose MEC</>} />
+<div style={{ marginTop: "28px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", columnGap: "32px" }}><div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "28px 0", borderTop: "1px solid var(--line)" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", color: "var(--red)" }}>01</span>
+<h3 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "24px", letterSpacing: "-0.03em", color: "var(--ink)" }}>Engineering breadth</h3>
+<p style={{ margin: "0", fontFamily: SANS, fontSize: "16px", lineHeight: "1.6", color: "var(--muted)" }}>Graduates across Computer Science, Electronics & Communication, Electrical & Electronics, Biomedical and Mechanical engineering.</p>
+</div><div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "28px 0", borderTop: "1px solid var(--line)" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", color: "var(--red)" }}>02</span>
+<h3 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "24px", letterSpacing: "-0.03em", color: "var(--ink)" }}>Proven industry fit</h3>
+<p style={{ margin: "0", fontFamily: SANS, fontSize: "16px", lineHeight: "1.6", color: "var(--muted)" }}>23 recruiters hired from more than one branch in 2025, building cross-disciplinary teams from a single campus.</p>
+</div><div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "28px 0", borderTop: "1px solid var(--line)" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", color: "var(--red)" }}>03</span>
+<h3 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "24px", letterSpacing: "-0.03em", color: "var(--ink)" }}>Returning partners</h3>
+<p style={{ margin: "0", fontFamily: SANS, fontSize: "16px", lineHeight: "1.6", color: "var(--muted)" }}>Organisations across software, semiconductors, core engineering, healthcare and finance recruit from MEC year after year.</p>
+</div><div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "28px 0", borderTop: "1px solid var(--line)" }}>
+<span style={{ fontFamily: MONO, fontSize: "12px", color: "var(--red)" }}>04</span>
+<h3 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "24px", letterSpacing: "-0.03em", color: "var(--ink)" }}>A responsive cell</h3>
+<p style={{ margin: "0", fontFamily: SANS, fontSize: "16px", lineHeight: "1.6", color: "var(--muted)" }}>A dedicated Training & Placement Officer and student committee coordinate drives, assessments and logistics end to end.</p>
+</div></div>
+</div>
+<div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+<figure className="glow" style={{ background: "var(--card)", margin: "0", padding: "32px", border: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "22px", minWidth: "0" }}>
+<figcaption style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+<span style={{ fontFamily: SANS, fontSize: "22px", letterSpacing: "-0.02em", color: "var(--ink)" }}>Recruiter interest by discipline</span>
+<span style={{ fontFamily: SANS, fontSize: "14px", color: "var(--muted)" }}>Share of 2025 internship recruiters who hired from each branch (%).</span>
+</figcaption>
+<div style={{ display: "flex", flexDirection: "column", gap: "4px" }}><div className="bar" title="Computer Science: 64 % of recruiters" style={{ display: "grid", gridTemplateColumns: "250px minmax(0, 1fr) 56px", alignItems: "center", gap: "16px", minHeight: "38px" }}>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Computer Science</span>
+<span style={{ display: "block", height: "14px", background: "var(--track)" }}><span style={{ display: "block", height: "14px", width: "64.00%", background: "var(--ink)" }}></span></span>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>64</span>
+</div><div className="bar" title={"Electronics & Communication: 45 % of recruiters"} style={{ display: "grid", gridTemplateColumns: "250px minmax(0, 1fr) 56px", alignItems: "center", gap: "16px", minHeight: "38px" }}>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Electronics & Communication</span>
+<span style={{ display: "block", height: "14px", background: "var(--track)" }}><span style={{ display: "block", height: "14px", width: "45.00%", background: "var(--ink)" }}></span></span>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>45</span>
+</div><div className="bar" title={"Electrical & Electronics: 15 % of recruiters"} style={{ display: "grid", gridTemplateColumns: "250px minmax(0, 1fr) 56px", alignItems: "center", gap: "16px", minHeight: "38px" }}>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Electrical & Electronics</span>
+<span style={{ display: "block", height: "14px", background: "var(--track)" }}><span style={{ display: "block", height: "14px", width: "15.00%", background: "var(--ink)" }}></span></span>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>15</span>
+</div><div className="bar" title={"Electronics & Biomedical: 11 % of recruiters"} style={{ display: "grid", gridTemplateColumns: "250px minmax(0, 1fr) 56px", alignItems: "center", gap: "16px", minHeight: "38px" }}>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Electronics & Biomedical</span>
+<span style={{ display: "block", height: "14px", background: "var(--track)" }}><span style={{ display: "block", height: "14px", width: "11.00%", background: "var(--ink)" }}></span></span>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>11</span>
+</div><div className="bar" title="Mechanical: 8 % of recruiters" style={{ display: "grid", gridTemplateColumns: "250px minmax(0, 1fr) 56px", alignItems: "center", gap: "16px", minHeight: "38px" }}>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Mechanical</span>
+<span style={{ display: "block", height: "14px", background: "var(--track)" }}><span style={{ display: "block", height: "14px", width: "8.00%", background: "var(--ink)" }}></span></span>
+<span style={{ fontFamily: SANS, fontSize: "15px", color: "var(--ink)", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>8</span>
+</div></div>
+</figure>
+<figure className="glow" style={{ margin: "0", padding: "32px", background: "var(--ink)", display: "flex", flexDirection: "column", gap: "22px" }}>
+<span aria-hidden="true" style={{ fontFamily: SANS, fontSize: "44px", lineHeight: "0.6", color: "var(--red)" }}>“</span>
+<blockquote style={{ margin: "0", fontFamily: SANS, fontSize: "21px", lineHeight: "1.45", letterSpacing: "-0.02em", color: "var(--bg)" }}>Just amazing. This is by far the best campus interview experience I had. It was very difficult to reject as everybody is good.</blockquote>
+<figcaption style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--tilesub)" }}>Philips · Recruiting partner</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section aria-labelledby="tr" style={{ padding: "56px clamp(20px, 5vw, 80px)" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "36px" }}>
+<SectionHead label={<>Trusted by</>} id="tr" title={<>Organisations that recruit from MEC</>} />
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(180px, 100%), 1fr))", gap: "10px" }}><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Amazon</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Microsoft</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Google</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>NVIDIA</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Intel</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Oracle</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>IBM</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Visa</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Deloitte</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Bosch</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Philips</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Siemens Healthineers</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Cadence</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Synopsys</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Ericsson</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>UST</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Thoughtworks</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Walmart</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>D. E. Shaw</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>L&T</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>GE Healthcare</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>KPIT</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Tata Elxsi</div><div className="glow" style={{ background: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "92px", padding: "0 14px", border: "1px solid var(--line)", fontFamily: SANS, fontSize: "17px", letterSpacing: "-0.02em", color: "var(--ink)", textAlign: "center" }}>Hitachi</div></div>
+<div><Link href="/recruiters" className="bo" style={{ ...BTN, background: "transparent", color: "var(--ink)", boxShadow: "inset 0 0 0 1px var(--ink)" }}>See all recruiting partners <span aria-hidden="true">→</span></Link></div>
+</div>
+</section>
+<RecordsSection />
+<section aria-labelledby="eng" style={{ padding: "56px clamp(20px, 5vw, 80px) 120px" }}>
+<div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))", gap: "10px" }}>
+<div className="depth" style={{ padding: "clamp(32px, 4vw, 56px)", background: "var(--mist)", display: "flex", flexDirection: "column", gap: "22px" }}>
+<Label>Recruit from MEC</Label>
+<h2 id="eng" style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "clamp(32px, 3.4vw, 48px)", lineHeight: "1.05", letterSpacing: "-0.04em", color: "var(--ink)" }}>Plan your next campus drive</h2>
+<p style={{ margin: "0", maxWidth: "520px", fontFamily: SANS, fontSize: "17px", lineHeight: "1.6", color: "var(--muted)" }}>Connect with the Placement Cell for recruitment drives, internships, hackathons and long-term industry collaborations.</p>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}><Link href="/contact" className="bi" style={{ ...BTN, background: "var(--ink)", color: "var(--bg)" }}>Send an inquiry <span aria-hidden="true">→</span></Link><a href={brochureUrl} className="bo" style={{ ...BTN, background: "transparent", color: "var(--ink)", boxShadow: "inset 0 0 0 1px var(--ink)" }}>Download brochure</a></div>
+</div>
+<div className="depth" style={{ padding: "clamp(32px, 4vw, 56px)", background: "var(--card)", border: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: "22px" }}>
+<Label>Detailed records</Label>
+<span style={{ fontFamily: SANS, fontSize: "clamp(24px, 2.4vw, 32px)", lineHeight: "1.2", letterSpacing: "-0.03em", color: "var(--ink)" }}>Branch-wise and company-wise placement records are shared with recruiting partners on request.</span>
+<div><Link href="/contact" className="bo" style={{ ...BTN, background: "transparent", color: "var(--ink)", boxShadow: "inset 0 0 0 1px var(--ink)" }}>Request detailed records</Link></div>
+</div>
+</div>
+</section>
 
-            {/* Year Selector Dropdown */}
-            <div className="flex items-center justify-center gap-2">
-              <div className="relative inline-flex items-center bg-blue-950/40 border border-white/20 hover:border-white/30 rounded-2xl shadow-inner transition duration-200 cursor-pointer">
-                <select
-                  value={selectedYear}
-                  onChange={(e) => {
-                    setLoading(true);
-                    setError(null);
-                    setSelectedYear(Number(e.target.value));
-                  }}
-                  className="appearance-none bg-transparent text-white font-black text-3xl md:text-4xl pl-8 pr-14 py-2.5 focus:outline-none cursor-pointer text-center font-sans tracking-tight"
-                >
-                  {yearsToRender.map((yr) => (
-                    <option key={yr} value={yr} className="text-gray-900 bg-white font-sans font-medium text-base">
-                      {yr}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-6 h-6 text-blue-300 pointer-events-none" />
-              </div>
-            </div>
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-950/20 to-transparent pointer-events-none" />
-
-          {/* Top Control Bar with Toggle */}
-          <div className="absolute top-6 right-6 md:right-8 z-20">
-            <button
-              onClick={toggleTab}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 rounded-full text-xs md:text-sm font-bold transition duration-200 cursor-pointer shadow-xs"
-            >
-              {activeTab === 'placements' ? 'Internship Statistics' : 'Placement Statistics'}
-              <ChevronRight className="w-4 h-4 text-blue-300" />
-            </button>
-          </div>
-        </section>
-
-        {/* Content Section Area Container */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-6 flex-1 flex flex-col">
-          
-          {/* Main Dashboard Card Wrapper */}
-          <div className="bg-white rounded-3xl border border-gray-150 p-6 md:p-8 shadow-xs flex-1 flex flex-col">
-            
-            {/* Search Bar Block */}
-            <div className="mb-8 max-w-md mx-auto w-full">
-              <div className="relative flex items-center">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="Search partner metrics by name..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-1 focus:ring-blue-500 text-gray-800 transition"
-                />
-              </div>
-            </div>
-
-            {/* Display States (Loading, Error, Table Layout) */}
-            {loading ? (
-              <div className="flex-1 flex flex-col items-center justify-center py-24">
-                <Loader2 className="w-10 h-10 text-blue-600 animate-spin mb-4" />
-                <p className="text-gray-500 font-semibold text-sm">Loading analytics from database...</p>
-              </div>
-            ) : error ? (
-              <div className="text-center py-16 bg-red-50/50 rounded-2xl border border-red-100 max-w-2xl mx-auto px-6">
-                <p className="text-red-600 font-semibold mb-3">{error}</p>
-                <button
-                  onClick={() => {
-                    setLoading(true);
-                    setError(null);
-                    fetchDetailedPlacements(selectedYear)
-                      .then((items) => {
-                        setDetailedStats(items);
-                        setLoading(false);
-                      })
-                      .catch(() => {
-                        setError("Failed to load statistics.");
-                        setLoading(false);
-                      });
-                  }}
-                  className="text-xs bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg transition"
-                >
-                  Retry Load
-                </button>
-              </div>
-            ) : (
-              <div className="w-full overflow-x-auto">
-                <div className="min-w-[760px] space-y-4">
-                  
-                  {/* Table Header Bar - Flat Corporate Style */}
-                  <div className="bg-[#0e1d3c] text-white rounded-2xl grid grid-cols-12 items-stretch font-bold text-xs uppercase tracking-wider select-none overflow-hidden pl-6 md:pl-8 pr-6 md:pr-8 min-h-[52px]">
-                    <div className="col-span-4 md:col-span-5 flex items-center text-left text-blue-200 border-r border-white/10 py-3">Company Name</div>
-                    <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">CSE</div>
-                    <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">ECE</div>
-                    <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">EBE</div>
-                    <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">EEE</div>
-                    <div className="col-span-1 flex items-center justify-center text-blue-200 border-r border-white/10 py-3">ME</div>
-                    <div className="col-span-3 md:col-span-2 flex items-center justify-center text-blue-200 py-3">TOTAL</div>
-                  </div>
-
-                  {/* Data Stream Rows */}
-                  {filteredStats.length > 0 ? (
-                    <div className="space-y-3">
-                      {filteredStats.map((item) => (
-                        <StatRow key={item.id} item={item} />
-                      ))}
-
-                      {/* Summary Aggregations Total Row */}
-                      <div className="bg-blue-50/40 rounded-2xl border border-blue-100 grid grid-cols-12 items-stretch min-h-[64px] overflow-hidden pl-6 md:pl-8 pr-6 md:pr-8 mt-6">
-                        <div className="col-span-4 md:col-span-5 flex items-center py-3.5 text-left justify-start border-r border-blue-100 h-full pr-4">
-                          <span className="font-black text-blue-900 text-sm tracking-wide uppercase">
-                            Total Metrics Summary
-                          </span>
-                        </div>
-                        
-                        <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
-                          {totals.cse}
-                        </div>
-                        <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
-                          {totals.ece}
-                        </div>
-                        <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
-                          {totals.ebe}
-                        </div>
-                        <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
-                          {totals.eee}
-                        </div>
-                        <div className="col-span-1 flex items-center justify-center border-r border-blue-100 py-3.5 font-black text-blue-900 text-sm md:text-base">
-                          {totals.me}
-                        </div>
-                        <div className="col-span-3 md:col-span-2 flex items-center justify-center py-3.5 font-black text-blue-900 text-sm md:text-base">
-                          {totals.cse + totals.ece + totals.ebe + totals.eee + totals.me}
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="text-center py-20 bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
-                      <Building2 className="w-10 h-10 text-gray-400 mx-auto mb-3" />
-                      <p className="text-gray-600 font-bold text-sm">No statistics found</p>
-                      <p className="text-xs text-gray-400 mt-1">
-                        {searchQuery ? "Try verifying spelling or updating your search query filters." : "Add statistics via the administration dashboard for this timeline."}
-                      </p>
-                    </div>
-                  )}
-
-                </div>
-              </div>
-            )}
-
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    </Shell>
   );
 }

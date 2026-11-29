@@ -1,550 +1,165 @@
 'use client';
+/* eslint-disable @next/next/no-img-element */
 
-import React, { useState, useEffect, useMemo } from 'react';
-import Header from '@/app/components/Header';
-import Footer from '@/app/components/Footer';
-import { BGPattern } from '@/app/components/BGPattern';
-import { PlacementBrochure, MecianIssue, Snapshot, PaginatedResponse } from './types';
-import { fetchBrochures, saveBrochureThumbnail } from './services/brochures';
-import { fetchNewsletters, saveNewsletterThumbnail } from './services/newsletters';
+import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
+import Shell from '../components/site/Shell';
+import PhotoBand from '../components/site/PhotoBand';
+import { MONO, SANS } from '../components/site/fonts';
+import { Label } from '../components/site/ui';
+import { usePdfThumb } from './usePdfThumb';
+import Viewer, { ActionButton } from './Viewer';
+import type { ViewItem } from './Viewer';
+import { fetchBrochures } from './services/brochures';
+import { fetchNewsletters } from './services/newsletters';
 import { fetchSnapshots } from './services/snapshots';
+import type { MecianIssue, PlacementBrochure, Snapshot } from './types';
+import fallback from './highlightsFallback.json';
 
-// Import UI components
-import TabNavigation from './components/TabNavigation';
-import FeaturedContent from './components/FeaturedContent';
-import ContentCard from './components/ContentCard';
-import NewsletterModal from './components/NewsletterModal';
-import SnapshotModal from './components/SnapshotModal';
-import EmptyState from './components/EmptyState';
+type Tab = 'B' | 'M' | 'S';
+type CoverText = { tag: string; sub: string; lines: string[] };
+type Action = { label: string; href: string };
+// `full`: full-size image for the viewer when `thumb` is only a preview
+type Featured = { cover: CoverText; label: string; title: string; desc: string; actions: Action[]; thumb?: string; pdf?: string; full?: string };
+type Item = { cover: CoverText; meta: string; title: string; links: Action[]; thumb?: string; pdf?: string; full?: string };
+type Section = { heading: string; featured: Featured | null; items: Item[] };
 
-import { 
-  FileText, 
-  BookOpen, 
-  ImageIcon, 
-  Search, 
-  Loader2, 
-  AlertCircle,
-  ChevronLeft,
-  ChevronRight,
-  Calendar,
-  Download,
-  Maximize2,
-  X
-} from 'lucide-react';
+const TABS: [Tab, string][] = [['B', 'Placement brochures'], ['M', 'The MECian'], ['S', 'Snapshots']];
 
-const LinkedinIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={`${className} fill-current`} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-  </svg>
-);
+// The archive as it stood on the live site, with same-origin copies from /public for the covers
+// (`pdf` renders page 1, `thumb` is an image); replaced tab by tab once the backend answers.
+const FALLBACK = fallback as unknown as Record<Tab, Section>;
+const DESC = { B: FALLBACK.B.featured!.desc, M: FALLBACK.M.featured!.desc, S: FALLBACK.S.featured!.desc };
+
+const batchOf = (b: PlacementBrochure) => (b.year.match(/\d{4}(?!.*\d{4})/) ?? [b.title.match(/\d{4}/)?.[0] ?? ''])[0];
+const seasonOf = (s: Snapshot) => s.title.match(/(Mid|End|Start)\s+Season/i)?.[0] ?? s.date;
+const yearOf = (s: Snapshot) => s.title.match(/\d{4}/)?.[0] ?? s.date.match(/\d{4}/)?.[0] ?? '';
+
+function brochures(featured: PlacementBrochure | undefined, list: PlacementBrochure[]): Section {
+  const cover = (b: PlacementBrochure, big: boolean): CoverText => ({ tag: `Batch ${batchOf(b)}`, sub: 'Govt. Model Engineering College', lines: big ? ['Placement', 'Brochure', batchOf(b)] : ['Brochure', batchOf(b)] });
+  return {
+    heading: FALLBACK.B.heading,
+    featured: featured ? { cover: cover(featured, true), label: `Featured · Batch ${batchOf(featured)}`, title: featured.title, desc: DESC.B, actions: [{ label: 'Download PDF ↓', href: featured.pdfUrl }, { label: 'Plan a drive', href: '/contact' }], thumb: featured.thumbnailUrl ?? undefined, pdf: featured.pdfUrl } : null,
+    items: list.map((b) => ({ cover: cover(b, false), meta: `Batch ${batchOf(b)}`, title: b.title, links: [{ label: 'Download ↓', href: b.pdfUrl }], thumb: b.thumbnailUrl ?? undefined, pdf: b.pdfUrl })),
+  };
+}
+
+function mecians(featured: MecianIssue | undefined, list: MecianIssue[]): Section {
+  const cover = (m: MecianIssue): CoverText => ({ tag: 'Newsletter', sub: m.date, lines: ['The', 'MECian'] });
+  return {
+    heading: FALLBACK.M.heading,
+    featured: featured ? { cover: cover(featured), label: `Latest issue · ${featured.date}`, title: featured.title, desc: DESC.M, actions: [{ label: 'Read this issue ↓', href: featured.pdfUrl }], thumb: featured.thumbnailUrl ?? undefined, pdf: featured.pdfUrl } : null,
+    items: list.map((m) => ({ cover: cover(m), meta: m.date, title: m.title, links: [{ label: 'View edition ↓', href: m.pdfUrl }], thumb: m.thumbnailUrl ?? undefined, pdf: m.pdfUrl })),
+  };
+}
+
+function snapshots(featured: Snapshot | undefined, list: Snapshot[]): Section {
+  const cover = (s: Snapshot): CoverText => ({ tag: 'Placement snapshot', sub: seasonOf(s), lines: ['Snapshot', yearOf(s)] });
+  const links = (s: Snapshot, dl: string): Action[] => [...(s.linkedinUrl ? [{ label: 'LinkedIn ↗', href: s.linkedinUrl }] : []), { label: dl, href: s.imageUrl }];
+  return {
+    heading: FALLBACK.S.heading,
+    featured: featured ? { cover: cover(featured), label: `Featured snapshot · ${featured.date}`, title: featured.title, desc: DESC.S, actions: links(featured, 'Download').map((a) => (a.label === 'LinkedIn ↗' ? { ...a, label: 'View on LinkedIn ↗' } : a)), thumb: featured.thumbnailUrl || featured.imageUrl, full: featured.imageUrl } : null,
+    items: list.map((s) => ({ cover: cover(s), meta: s.date, title: s.title, links: links(s, 'Download ↓'), thumb: s.thumbnailUrl || s.imageUrl, full: s.imageUrl })),
+  };
+}
+
+function useSections() {
+  const [sections, setSections] = useState<Record<Tab, Section>>(FALLBACK);
+  useEffect(() => {
+    let live = true;
+    const put = (k: Tab, s: Section) => live && (s.featured || s.items.length) && setSections((prev) => ({ ...prev, [k]: s }));
+    Promise.all([fetchBrochures({ pageSize: 1, isFeatured: true }), fetchBrochures({ pageSize: 100, isFeatured: false })])
+      .then(([f, l]) => put('B', brochures(f.items[0], l.items))).catch(() => {});
+    Promise.all([fetchNewsletters({ pageSize: 1, isFeatured: true }), fetchNewsletters({ pageSize: 100, isFeatured: false })])
+      .then(([f, l]) => put('M', mecians(f.items[0], l.items))).catch(() => {});
+    Promise.all([fetchSnapshots({ pageSize: 1, isFeatured: true }), fetchSnapshots({ pageSize: 100, isFeatured: false })])
+      .then(([f, l]) => put('S', snapshots(f.items[0], l.items))).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return sections;
+}
+
+// `wide`: landscape box with the whole image letterboxed inside it (nothing cropped).
+function Cover({ c, big, wide, thumb, pdf }: { c: CoverText; big?: boolean; wide?: boolean; thumb?: string; pdf?: string }) {
+  const src = usePdfThumb(pdf, thumb);
+  const [failed, setFailed] = useState<string | null>(null);
+  return (
+    <div aria-hidden="true" style={{ position: "relative", aspectRatio: wide ? "4 / 3" : "3 / 4", background: "var(--ink)", color: "var(--bg)", padding: big ? "28px" : "16px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", overflow: "hidden" }}>
+      <span style={{ display: "flex", alignItems: "center", gap: "8px", fontFamily: MONO, fontSize: big ? "12px" : "11px", letterSpacing: "0.06em", textTransform: "uppercase", opacity: "0.7" }}><span style={{ width: "7px", height: "7px", background: "var(--red)" }}></span>{c.tag}</span>
+      <span style={{ display: "flex", flexDirection: "column", gap: "8px" }}><span style={{ fontFamily: SANS, fontSize: big ? "19px" : "11px", letterSpacing: "-0.01em", opacity: "0.75" }}>{c.sub}</span>
+        <span style={{ fontFamily: SANS, fontSize: big ? "52px" : "30px", lineHeight: "0.95", letterSpacing: "-0.05em" }}>{c.lines.map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}</span></span>
+      {src && failed !== src && <img src={src} alt="" onError={() => setFailed(src)} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: wide ? "contain" : "cover", display: "block", ...(wide ? { background: "var(--mist)" } : null) }} />}
+    </div>
+  );
+}
+
+// transparent hit area laid over a card or cover that opens the viewer
+const openBtn: CSSProperties = { position: 'absolute', inset: '0', zIndex: '1', width: '100%', height: '100%', padding: '0', border: '0', borderRadius: '0', background: 'transparent', cursor: 'zoom-in' };
+
+const tabStyle =(selected: boolean): CSSProperties => ({
+  flex: 'none', height: '52px', padding: '0', border: '0', borderRadius: '0', background: 'transparent', cursor: 'pointer',
+  whiteSpace: 'nowrap', fontFamily: SANS, fontSize: '16px',
+  ...(selected ? { color: 'var(--ink)', boxShadow: 'inset 0 -2px 0 var(--red)' } : { color: 'var(--dim)' }),
+});
 
 export default function Highlights() {
-  const [activeTab, setActiveTab] = useState<'brochures' | 'newsletters' | 'snapshots'>('brochures');
-  const [searchQuery, setSearchQuery] = useState('');
-  
-  // Data State
-  const [brochuresData, setBrochuresData] = useState<PaginatedResponse<PlacementBrochure> | null>(null);
-  const [featuredBrochure, setFeaturedBrochure] = useState<PlacementBrochure | null>(null);
-  
-  const [newslettersData, setNewslettersData] = useState<PaginatedResponse<MecianIssue> | null>(null);
-  const [featuredNewsletter, setFeaturedNewsletter] = useState<MecianIssue | null>(null);
-  
-  const [snapshotsData, setSnapshotsData] = useState<PaginatedResponse<Snapshot> | null>(null);
-  const [featuredSnapshot, setFeaturedSnapshot] = useState<Snapshot | null>(null);
-
-  // Pagination / Filters
-  const [currentPage, setCurrentPage] = useState(1);
-  const PAGE_SIZE = 8;
-
-  // Loading & Error States
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  // Modal / Lightbox states
-  const [selectedNewsletter, setSelectedNewsletter] = useState<MecianIssue | null>(null);
-  const [zoomSnapshot, setZoomSnapshot] = useState<Snapshot | null>(null);
-
-  // Ensures pressing the ESC key closes the active modal view
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedNewsletter(null);
-        setZoomSnapshot(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  const handleDownloadImage = async (imageUrl: string, filename: string) => {
-    try {
-      const response = await fetch(imageUrl);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error('Error downloading the image:', error);
-      window.open(imageUrl, '_blank');
-    }
-  };
-
-  const handleThumbnailGenerated = async (id: string, dataUrl: string) => {
-    try {
-      if (activeTab === 'brochures') {
-        await saveBrochureThumbnail(id, dataUrl);
-        setBrochuresData((prev) => {
-          if (!prev) return null;
-          return {
-            ...prev,
-            items: prev.items.map((item) =>
-              item.id === id ? { ...item, thumbnailUrl: dataUrl } : item
-            ),
-          };
-        });
-        if (featuredBrochure?.id === id) {
-          setFeaturedBrochure((prev) => (prev ? { ...prev, thumbnailUrl: dataUrl } : null));
-        }
-      } else if (activeTab === 'newsletters') {
-        await saveNewsletterThumbnail(id, dataUrl);
-        setNewslettersData((prev) => {
-          if (!prev) return null;
-          return {
-            ...prev,
-            items: prev.items.map((item) =>
-              item.id === id ? { ...item, thumbnailUrl: dataUrl } : item
-            ),
-          };
-        });
-        if (featuredNewsletter?.id === id) {
-          setFeaturedNewsletter((prev) => (prev ? { ...prev, thumbnailUrl: dataUrl } : null));
-        }
-      }
-    } catch (err) {
-      console.error('Failed to save generated thumbnail:', err);
-    }
-  };
-
-  const tabs = [
-    { id: 'brochures', label: 'Placement Brochures', icon: BookOpen },
-    { id: 'newsletters', label: 'The MECians', icon: FileText },
-    { id: 'snapshots', label: "Snapshots", icon: ImageIcon },
-  ];
-
-  useEffect(() => {
-    async function loadData() {
-      setLoading(true);
-      setError(null);
-      try {
-        if (activeTab === 'brochures') {
-          if (currentPage === 1) {
-            const featuredRes = await fetchBrochures({ page: 1, pageSize: 1, isFeatured: true });
-            setFeaturedBrochure(featuredRes.items[0] || null);
-          }
-          const brochuresRes = await fetchBrochures({ 
-            page: currentPage, 
-            pageSize: PAGE_SIZE, 
-            search: searchQuery,
-            isFeatured: false 
-          });
-          setBrochuresData(brochuresRes);
-        } else if (activeTab === 'newsletters') {
-          if (currentPage === 1) {
-            const featuredRes = await fetchNewsletters({ page: 1, pageSize: 1, isFeatured: true });
-            setFeaturedNewsletter(featuredRes.items[0] || null);
-          }
-          const newslettersRes = await fetchNewsletters({ 
-            page: currentPage, 
-            pageSize: PAGE_SIZE, 
-            search: searchQuery,
-            isFeatured: false 
-          });
-          setNewslettersData(newslettersRes);
-        } else if (activeTab === 'snapshots') {
-          if (currentPage === 1) {
-            const featuredRes = await fetchSnapshots({ page: 1, pageSize: 1, isFeatured: true });
-            setFeaturedSnapshot(featuredRes.items[0] || null);
-          }
-          const snapshotsRes = await fetchSnapshots({ 
-            page: currentPage, 
-            pageSize: PAGE_SIZE, 
-            search: searchQuery,
-            isFeatured: false
-          });
-          setSnapshotsData(snapshotsRes);
-        }
-      } catch (err) {
-        setError('Failed to fetch publication data. Please try again.');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadData();
-  }, [activeTab, currentPage, searchQuery]);
-
-  const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId as 'brochures' | 'newsletters' | 'snapshots');
-    setCurrentPage(1);
-    setSearchQuery('');
-  };
-
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
-    setCurrentPage(1);
-  };
-
-  const paginationInfo = useMemo(() => {
-    if (activeTab === 'brochures') return brochuresData;
-    if (activeTab === 'newsletters') return newslettersData;
-    return snapshotsData;
-  }, [activeTab, brochuresData, newslettersData, snapshotsData]);
+  const [tab, setTab] = useState<Tab>('B');
+  const sections = useSections();
+  const sec = sections[tab];
+  const f = sec.featured;
+  const [view, setView] = useState<{ item: ViewItem; cover: CoverText; wide: boolean } | null>(null);
+  const tabName = TABS.find(([k]) => k === tab)![1];
 
   return (
-    <>
-      <Header />
-      <main className="relative flex-1 bg-white overflow-hidden pb-24 flex flex-col min-h-screen">
-        <BGPattern
-          variant="grid"
-          mask="none"
-          size={48}
-          fill="#b3b8c2"
-          showGlow={true}
-          className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-        />
-
-        <section className="relative pt-20 pb-16 text-center bg-[#0e1d3c] text-white overflow-hidden z-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <span className="text-blue-400 uppercase tracking-[0.25em] text-xs font-bold mb-3 block">
-              Placement Cell Archive
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-white [text-shadow:0_2px_4px_rgba(14,29,60,0.04),0_12px_24px_rgba(14,29,60,0.06)]">
-              Highlights &amp; Publications
-            </h1>
-            <p className="text-blue-100 text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-90">
-              Access official college placement brochures, monthly issues of The MECian newsletter, and visual snapshots of recruiter engagements.
-            </p>
+    <Shell>
+      <PhotoBand id="hlt" label={<>Placement Cell archive</>} title={<>Highlights &amp; Publications</>} lede={<>Official placement brochures, issues of The MECian newsletter and snapshots of each placement season at Govt. Model Engineering College.</>} />
+      <section aria-label="Publications" style={{ padding: "72px clamp(20px, 5vw, 80px) 112px" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
+          <div role="tablist" aria-label="Publication type" style={{ display: "flex", gap: "32px", overflowX: "auto", borderBottom: "1px solid var(--line)" }}>
+            {TABS.map(([k, label]) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} style={tabStyle(tab === k)}>{label}</button>
+            ))}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-950/20 to-transparent pointer-events-none" />
-        </section>
-
-        <div className="relative z-10">
-          <TabNavigation
-            options={tabs}
-            activeTabId={activeTab}
-            onChange={handleTabChange}
-          />
-        </div>
-
-        {activeTab !== 'snapshots' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 relative z-10 w-full">
-            <div className="relative max-w-md mx-auto">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-              <input
-                type="text"
-                placeholder={`Search past archive...`}
-                value={searchQuery}
-                onChange={handleSearchChange}
-                className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-blue-500 focus:bg-white transition-all text-gray-800 shadow-sm"
-              />
+          <div key={tab} style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
+            {f && (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "40px", alignItems: "center", padding: "clamp(24px, 4vw, 48px)", background: "var(--mist)" }} className="depth">
+                <div style={{ position: "relative", maxWidth: tab === 'M' ? "480px" : "360px", width: "100%" }}>
+                  <Cover c={f.cover} big wide={tab === 'M'} thumb={f.thumb} pdf={f.pdf} />
+                  <button type="button" className="hv-open" aria-label={`View ${f.title}`} onClick={() => setView({ item: { label: f.label, title: f.title, meta: tabName, desc: f.desc, thumb: f.thumb, pdf: f.pdf, full: f.full, actions: f.actions }, cover: f.cover, wide: tab === 'M' })} style={openBtn} />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                  <Label>{f.label}</Label>
+                  <h2 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "clamp(34px, 3.8vw, 56px)", lineHeight: "1", letterSpacing: "-0.045em", color: "var(--ink)" }}>{f.title}</h2>
+                  <p style={{ margin: "0", maxWidth: "520px", fontFamily: SANS, fontSize: "17px", lineHeight: "1.6", color: "var(--muted)" }}>{f.desc}</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                    {f.actions.map((a, i) => <ActionButton key={a.href + i} a={a} variant={i === 0 ? 'primary' : 'outline'} />)}
+                  </div>
+                </div>
+              </div>
+            )}
+            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+              <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px", paddingBottom: "14px", borderBottom: "1px solid var(--line)" }}><h2 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "28px", letterSpacing: "-0.03em", color: "var(--ink)" }}>{sec.heading}</h2><span style={{ fontFamily: MONO, fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>{sec.items.length} items</span></div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(200px, 100%), 1fr))", gap: "12px" }}>
+                {sec.items.map((it, i) => (
+                  <article key={it.title + i} className="card" style={{ position: "relative", background: "var(--card)", display: "flex", flexDirection: "column", gap: "14px", padding: "14px", border: "1px solid var(--line)" }}>
+                    {/* whole card opens the viewer; the links below sit above this layer */}
+                    <button type="button" className="hv-open" aria-label={`View ${it.title}`} onClick={() => setView({ item: { label: tabName, title: it.title, meta: it.meta, thumb: it.thumb, pdf: it.pdf, full: it.full, actions: it.links }, cover: it.cover, wide: tab === 'M' })} style={openBtn} />
+                    <Cover c={it.cover} wide={tab === 'M'} thumb={it.thumb} pdf={it.pdf} />
+                    <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "4px 4px 0" }}><span style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>{it.meta}</span>
+                      <h3 style={{ margin: "0", fontFamily: SANS, fontWeight: "400", fontSize: "18px", letterSpacing: "-0.02em", color: "var(--ink)" }}>{it.title}</h3></div>
+                    <div style={{ position: "relative", zIndex: "2", display: "flex", gap: "18px", padding: "2px 4px 4px", fontFamily: SANS, fontSize: "14px" }}>
+                      {it.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="tl" style={{ color: "var(--ink)" }}>{l.label}</a>)}
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
-        )}
-
-        {loading && (
-          <div className="flex-1 flex flex-col items-center justify-center py-24 gap-3">
-            <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
-            <span className="text-sm font-semibold text-gray-500">Loading publications...</span>
-          </div>
-        )}
-
-        {!loading && error && (
-          <div className="max-w-md mx-auto p-6 bg-red-50 border border-red-150 rounded-2xl flex flex-col items-center text-center gap-3 mt-12 relative z-10">
-            <AlertCircle className="w-10 h-10 text-red-500" />
-            <h3 className="font-bold text-red-800">Connection Error</h3>
-            <p className="text-xs text-red-700">{error}</p>
-          </div>
-        )}
-
-        {!loading && !error && (
-          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
-
-            {/* TAB 1: Placement Brochures */}
-            {activeTab === 'brochures' && brochuresData && (
-              <div className="space-y-12">
-                {currentPage === 1 && featuredBrochure && !searchQuery && (
-                  <FeaturedContent
-                    item={featuredBrochure}
-                    categoryLabel="Featured Brochure"
-                    metaText={`Batch ${featuredBrochure.year}`}
-                    pdfUrl={featuredBrochure.pdfUrl}
-                    description="Our comprehensive recruiters guide outlining candidate pools, core engineering courses, lab facilities, and the placement schedule."
-                    accentColor="indigo"
-                    onThumbnailGenerated={handleThumbnailGenerated}
-                  />
-                )}
-
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-6 tracking-tight">Brochure Archive</h3>
-                  {brochuresData.items.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                      {brochuresData.items.map((brochure) => (
-                        <ContentCard
-                          key={brochure.id}
-                          item={brochure}
-                          metaText={`Batch ${brochure.year}`}
-                          pdfUrl={brochure.pdfUrl}
-                          onThumbnailGenerated={handleThumbnailGenerated}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <EmptyState
-                      icon={FileText}
-                      title="No Brochures Found"
-                      description="We couldn't find any placement brochures matching your search query."
-                      actionText="Reset Search"
-                      onActionClick={() => setSearchQuery('')}
-                    />
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* TAB 2: The MECians Newsletters */}
-            {activeTab === 'newsletters' && newslettersData && (
-              <div className="space-y-12">
-                {currentPage === 1 && featuredNewsletter && !searchQuery && (
-                  <div 
-                    onClick={(e) => {
-                      const target = e.target as HTMLElement;
-                      if (target.closest('a') || target.closest('button')) return;
-                      setSelectedNewsletter(featuredNewsletter);
-                    }}
-                    className="cursor-pointer group"
-                    title="Click to view edition details"
-                  >
-                    <FeaturedContent
-                      item={featuredNewsletter}
-                      categoryLabel="Latest Issue"
-                      metaText={featuredNewsletter.date}
-                      pdfUrl={featuredNewsletter.pdfUrl}
-                      description="Explore institutional reviews, student achievements, and active recruiter timelines published in the latest volume of The MECian."
-                      accentColor="blue"
-                      onThumbnailGenerated={handleThumbnailGenerated}
-                    />
-                  </div>
-                )}
-
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-6 tracking-tight">Past Editions</h3>
-                  {newslettersData.items.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                      {newslettersData.items.map((issue) => (
-                        <ContentCard
-                          key={issue.id}
-                          item={issue}
-                          metaText={issue.date}
-                          pdfUrl={issue.pdfUrl}
-                          onCardClick={() => setSelectedNewsletter(issue)}
-                          actionLabel="View Edition"
-                          onThumbnailGenerated={handleThumbnailGenerated}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <EmptyState
-                      icon={BookOpen}
-                      title="No Newsletters Found"
-                      description="We couldn't find any newsletter editions matching your search query."
-                      actionText="Reset Search"
-                      onActionClick={() => setSearchQuery('')}
-                    />
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* TAB 3: Snapshots */}
-            {activeTab === 'snapshots' && snapshotsData && (
-              <div className="py-4 space-y-12">
-                
-                {currentPage === 1 && featuredSnapshot && !searchQuery && (
-                  <div 
-                    onClick={(e) => {
-                      const target = e.target as HTMLElement;
-                      if (target.closest('a') || target.closest('button')) return;
-                      setZoomSnapshot(featuredSnapshot);
-                    }}
-                    className="cursor-pointer group"
-                    title="Click to view full snapshot"
-                  >
-                    <FeaturedContent
-                      item={{
-                        ...featuredSnapshot,
-                        thumbnailUrl: featuredSnapshot.imageUrl 
-                      }}
-                      categoryLabel="Featured Snapshot"
-                      metaText={new Date(featuredSnapshot.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'long' })}
-                      description="Live metric recaps and highlight logs showcasing placement data distributions and major industrial corporate milestones."
-                      accentColor="indigo"
-                      onThumbnailGenerated={handleThumbnailGenerated}
-                    >
-                      {featuredSnapshot.linkedinUrl && (
-                        <a
-                          href={featuredSnapshot.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 bg-[#0A66C2] hover:bg-[#084d92] text-white px-5 py-3 rounded-xl text-xs font-bold transition shadow-sm active:scale-98"
-                        >
-                          <LinkedinIcon className="w-4 h-4" /> Visit LinkedIn Post
-                        </a>
-                      )}
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDownloadImage(
-                            featuredSnapshot.imageUrl,
-                            `${featuredSnapshot.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.png`
-                          );
-                        }}
-                        className="flex items-center gap-2 bg-gray-50 hover:bg-blue-600 hover:text-white border border-gray-200 hover:border-transparent text-gray-700 px-5 py-3 rounded-xl text-xs font-bold transition shadow-sm active:scale-98 cursor-pointer"
-                      >
-                        <Download className="w-4 h-4" /> Download Snapshot
-                      </button>
-                    </FeaturedContent>
-                  </div>
-                )}
-
-                <div>
-                  {(currentPage > 1 || featuredSnapshot || searchQuery) && (
-                    <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2 tracking-tight">
-                      <span className="inline-block w-1.5 h-5 bg-[#0e1d3c] rounded-full" />
-                      {searchQuery ? 'Search Results' : 'Gallery Archive'}
-                    </h3>
-                  )}
-                  {snapshotsData.items.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                      {snapshotsData.items.map((snap) => (
-                        <div
-                          key={snap.id}
-                          className="group bg-white rounded-2xl border border-gray-150 overflow-hidden shadow-[0_2px_12px_rgba(14,29,60,0.01)] hover:shadow-[0_16px_32px_rgba(14,29,60,0.04)] hover:border-blue-200 transition-all duration-300 flex flex-col justify-between"
-                        >
-                          <div className="space-y-4">
-                            <div 
-                              onClick={() => setZoomSnapshot(snap)}
-                              className="relative aspect-[1.25] bg-gray-50 border-b border-gray-100 flex items-center justify-center overflow-hidden cursor-zoom-in"
-                            >
-                              <img
-                                src={snap.imageUrl}
-                                alt={snap.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                              />
-                              <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/15 transition-colors duration-300 flex items-center justify-center">
-                                <Maximize2 className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 drop-shadow-md" />
-                              </div>
-                            </div>
-
-                            <div className="px-5 space-y-1.5">
-                              <div className="flex items-center text-[10px] text-gray-400 font-bold tracking-wide uppercase gap-1">
-                                <Calendar className="w-3.5 h-3.5 text-gray-300" />
-                                {new Date(snap.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'long' })}
-                              </div>
-                              <h4 className="font-bold text-slate-800 text-xs md:text-sm leading-snug group-hover:text-blue-600 transition-colors line-clamp-2 tracking-tight">
-                                {snap.title}
-                              </h4>
-                            </div>
-                          </div>
-
-                          <div className="px-5 pb-5 pt-4 mt-2 flex gap-2">
-                            {snap.linkedinUrl && (
-                              <a
-                                href={snap.linkedinUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center gap-1.5 flex-grow bg-blue-50 text-blue-700 hover:bg-[#0A66C2] hover:text-white border border-blue-100 hover:border-transparent py-2.5 rounded-xl text-xs font-bold transition-all duration-200 shadow-3xs"
-                              >
-                                <LinkedinIcon className="w-3.5 h-3.5" /> Link
-                              </a>
-                            )}
-                            <button
-                              onClick={() =>
-                                handleDownloadImage(
-                                  snap.imageUrl,
-                                  `${snap.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.png`
-                                )
-                              }
-                              className={`flex items-center justify-center gap-1.5 ${
-                                snap.linkedinUrl ? 'flex-grow' : 'w-full'
-                              } bg-gray-50 hover:bg-gray-150 border border-gray-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 shadow-3xs cursor-pointer`}
-                            >
-                              <Download className="w-3.5 h-3.5" /> Download
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div>
-                      {!featuredSnapshot && (
-                        <EmptyState
-                          icon={ImageIcon}
-                          title="No Snapshots Available"
-                          description="Visual timeline recaps, statistics cards, and event snapshot images managed via Django Admin will appear here."
-                        />
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Pagination Controls */}
-            {paginationInfo && paginationInfo.totalPages > 1 && (
-              <div className="flex justify-center items-center gap-6 mt-16">
-                <button
-                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                  disabled={currentPage === 1}
-                  className="flex items-center gap-1.5 border border-gray-250 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-xl text-xs font-bold transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer bg-white"
-                >
-                  <ChevronLeft className="w-4 h-4" /> Previous
-                </button>
-                <span className="text-xs font-semibold text-gray-500">
-                  Page {currentPage} of {paginationInfo.totalPages}
-                </span>
-                <button
-                  onClick={() => setCurrentPage((prev) => Math.min(prev + 1, paginationInfo.totalPages))}
-                  disabled={currentPage === paginationInfo.totalPages}
-                  className="flex items-center gap-1.5 border border-gray-250 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-xl text-xs font-bold transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer bg-white"
-                >
-                  Next <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
-          </section>
-        )}
-      </main>
-
-      {/* CHANGED: Detail View Lightbox Overlay Backdrop for Snapshots - MECian Layout */}
-      <SnapshotModal
-        snapshot={zoomSnapshot}
-        onClose={() => setZoomSnapshot(null)}
-        handleDownloadImage={handleDownloadImage}
-      />
-
-      {/* Detail view Modal overlay for Newsletters */}
-      <NewsletterModal
-        issue={selectedNewsletter}
-        onClose={() => setSelectedNewsletter(null)}
-      />
-
-      <Footer />
-    </>
+        </div>
+      </section>
+      {view && <Viewer item={view.item} onClose={() => setView(null)} placeholder={<Cover c={view.cover} big wide={view.wide} thumb={view.item.thumb} pdf={view.item.pdf} />} />}
+    </Shell>
   );
 }

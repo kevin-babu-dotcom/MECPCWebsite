@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export function useBrochureUrl() {
-  const [brochureUrl, setBrochureUrl] = useState('/brochure.pdf');
+  const [brochureUrl, setBrochureUrl] = useState('/PB/PB_PC2K27_1.pdf');
 
   useEffect(() => {
     let isMounted = true;

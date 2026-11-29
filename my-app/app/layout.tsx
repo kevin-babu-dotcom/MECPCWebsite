@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
+import ScrollExperience from "./components/site/ScrollExperience";
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
 
 const gilroy = localFont({
   variable: "--font-gilroy",
@@ -33,9 +47,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("h-full antialiased font-sans", gilroy.variable, googleSans.variable)} suppressHydrationWarning>
+    <html lang="en" className={cn("h-full antialiased font-sans", gilroy.variable, googleSans.variable, geist.variable, geistMono.variable)} suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         {children}
+        <ScrollExperience />
       </body>
     </html>
   );
